@@ -98,7 +98,7 @@ export function parseImportedTraceFile(filename: string, content: string): Trace
         callCount:
           typeof raw.callCount === 'number'
             ? raw.callCount
-            : validEvents.filter((e) => e.lane === 'model' || e.lane === 'tool').length,
+            : validEvents.filter((e) => e.lane === 'model' || (e.lane === 'tool' && e.executed !== false)).length,
         totalTokens: raw.totalTokens,
         relatedApprovalIds: raw.relatedApprovalIds,
         events: validEvents,
@@ -127,9 +127,48 @@ export function parseImportedTraceFile(filename: string, content: string): Trace
     const tsMs = rawTs < 1e12 ? Math.round(rawTs * 1000) : Math.round(rawTs);
     const rule = typeof row.rule === 'string' ? row.rule : (typeof row.type === 'string' ? row.type : 'event');
     const detail = typeof row.detail === 'string' ? row.detail : JSON.stringify(row).slice(0, 120);
-    const isTool = rule.startsWith('tool.') || rule === 'write.result';
-    const isInput = rule.startsWith('run.') || rule.startsWith('approval.');
+    const decisionStr = String(row.decision ?? row.action ?? row.status ?? '').toUpperCase();
+    const isDenied =
+      decisionStr === 'DENY' ||
+      decisionStr === 'DENIED' ||
+      decisionStr === 'BLOCK' ||
+      decisionStr === 'BLOCKED' ||
+      decisionStr === 'REJECT' ||
+      decisionStr === 'REJECTED' ||
+      /\b(deny|denied|block|blocked|reject|rejected)\b/i.test(rule);
+    const isWaiting =
+      decisionStr === 'WAIT' ||
+      decisionStr === 'WAITING' ||
+      decisionStr === 'CONFIRM' ||
+      decisionStr === 'PENDING';
+    const isError = isDenied || decisionStr === 'ERROR' || decisionStr === 'FAIL' || decisionStr === 'FAILED';
+
+    const isTool =
+      rule.startsWith('tool.') ||
+      rule.startsWith('sandbox.') ||
+      rule.startsWith('policy.') ||
+      rule.startsWith('guard.') ||
+      rule === 'write.result' ||
+      isDenied;
+    const isInput =
+      !isTool &&
+      (rule.startsWith('run.') ||
+        rule.startsWith('approval.') ||
+        rule.startsWith('session.') ||
+        rule.startsWith('checkpoint.'));
     const lane = isTool ? 'tool' : isInput ? 'input' : 'model';
+
+    const rawDur =
+      typeof row.duration_ms === 'number'
+        ? row.duration_ms
+        : typeof row.latency_ms === 'number'
+          ? row.latency_ms
+          : typeof row.durationMs === 'number'
+            ? row.durationMs
+            : null;
+    const durationMs = rawDur !== null ? Math.max(0, rawDur) : 0;
+    const endTimeMs = rawDur !== null ? tsMs + durationMs : null;
+
     events.push({
       id: `import-evt-${++seq}`,
       seq,
@@ -138,19 +177,22 @@ export function parseImportedTraceFile(filename: string, content: string): Trace
       lane,
       actor: lane === 'tool' ? 'tool' : lane === 'input' ? 'system' : 'assistant',
       name: rule,
-      status: row.decision === 'WAIT' ? 'waiting' : row.decision === 'DENY' ? 'error' : 'completed',
+      status: isWaiting ? 'waiting' : isError ? 'error' : 'completed',
+      executed: lane === 'tool' ? !isDenied : undefined,
       startTimeMs: tsMs,
-      endTimeMs: tsMs,
-      durationMs: 0,
+      endTimeMs,
+      durationMs,
       summary: `${rule}: ${detail.slice(0, 100)}`,
       outputPreview: detail,
+      errorMessage: isError ? `${rule}: ${detail.slice(0, 100)}` : undefined,
+      metrics: rawDur === null ? { estimated: true } : undefined,
       raw: row,
     });
   }
 
   events.sort((a, b) => a.startTimeMs - b.startTimeMs || a.seq - b.seq);
   const startedAtMs = events[0]?.startTimeMs ?? Date.now();
-  const endedAtMs = events[events.length - 1]?.endTimeMs ?? startedAtMs;
+  const endedAtMs = events.reduce((acc, e) => Math.max(acc, e.endTimeMs ?? e.startTimeMs), startedAtMs);
   return sanitizeValue({
     id: `import:${filename}`,
     rawTraceId: filename,
@@ -159,13 +201,13 @@ export function parseImportedTraceFile(filename: string, content: string): Trace
     taskId: null,
     decider: 'unknown',
     source: 'imported',
-    status: 'completed',
+    status: events.some((e) => e.status === 'error') ? 'error' : 'completed',
     startedAtMs,
     endedAtMs,
     snapshotAtMs: Date.now(),
     totalDurationMs: Math.max(0, endedAtMs - startedAtMs),
     turnCount: 1,
-    callCount: events.filter((e) => e.lane === 'model' || e.lane === 'tool').length,
+    callCount: events.filter((e) => e.lane === 'model' || (e.lane === 'tool' && e.executed !== false)).length,
     events,
     messages: [],
   });

@@ -7,9 +7,9 @@
 | 模块 | 测试文件数 | 通过用例数 | 行覆盖率 | 分支覆盖率 | 结果 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `codebase` | 14 | 98 / 98 | — | — | ✅ 通过 |
-| `trace-viewer/backend` | 3 | 21 / 21 | **86.30%** | **75.31%** | ✅ 通过 |
-| `trace-viewer/frontend` | 4 | 17 / 17 | **81.83%** | **63.98%** | ✅ 通过 |
-| **合计** | **21** | **136 / 136** | **≥ 80%** | **达标** | ✅ **100% 全绿** |
+| `trace-viewer/backend` | 3 | 22 / 22 | **86.33%** | **75.45%** | ✅ 通过 |
+| `trace-viewer/frontend` | 4 | 17 / 17 | **82.17%** | **66.31%** | ✅ 通过 |
+| **合计** | **21** | **137 / 137** | **≥ 80%** | **达标** | ✅ **100% 全绿** |
 
 ## 2. T01–T37 验收矩阵与验证层级
 
@@ -38,3 +38,4 @@
 | T35 | 含转义引号/反斜杠的敏感 JSON（`{"password":"FAKE\" TAIL"}`）、引号环境变量与中文路径在普通脱敏与逐字符流式脱敏下均完整清理 | 单元测试 | `backend/tests/sanitizer.test.ts` | ✅ |
 | T36 | 运行会话 A 推流期间切换到历史会话的「对话」页，不展示会话 A 的实时流式文本与状态；切回会话 A 后正常展示 | 组件单元测试 | `frontend/tests/store_and_components.spec.ts` | ✅ |
 | T37 | 普通无空格中文文本逐字符输入时在 `flush()` 之前即持续产生安全增量，且最终输出与原文一致 | 单元测试 | `backend/tests/sanitizer.test.ts` | ✅ |
+| P1/P2 优化 | 作业三 JSONL 沙箱/策略拒绝归类为 `tool/error/executed=false` 且不计入 `callCount`，缺失耗时展示为「未知」；脱敏器 >20 层深层嵌套截断为 `[truncated: max depth exceeded]`；时间轴动态刻度与列表防重叠经 1440×900 浏览器复验 | 单元测试 + 浏览器验收 | `importAdapter.spec.ts` / `sanitizer.test.ts` / `docs/screenshots/` | ✅ |

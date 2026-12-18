@@ -52,7 +52,7 @@ npm --prefix trace-viewer/frontend run build
 npm --prefix trace-viewer/frontend run preview   # 打开 http://127.0.0.1:4173/
 ```
 
-全量自动化测试（21 文件 / 136 项）与完整模式运行说明见 [`chatpter05/README.md`](chatpter05/README.md)。
+全量自动化测试（21 文件 / 137 项）与完整模式运行说明见 [`chatpter05/README.md`](chatpter05/README.md)。
 
 ## 仓库约定
 

@@ -8,7 +8,7 @@
 
 ## 一、老师快速验收（推荐，免密钥）
 
-本项目内置 3 份脱敏示例轨迹，**无需配置模型 API Key、无需启动后端服务、无需准备数据库**，即可直接体验全部核心可视化功能。
+本项目内置 4 份脱敏示例轨迹，**无需配置模型 API Key、无需启动后端服务、无需准备数据库**，即可直接体验全部核心可视化功能。
 
 - **环境要求**：Node.js `>= 22.19.0`（首次执行 `npm ci` 安装前端依赖需要联网）。
 - **工作目录约定**：本文所有命令均在 **当前 `README.md` 所在目录（`chatpter05/`）** 下执行。
@@ -19,10 +19,11 @@ npm --prefix trace-viewer/frontend run build
 npm --prefix trace-viewer/frontend run preview
 ```
 
-浏览器打开 **http://127.0.0.1:4173/**，建议依次点击左侧 3 份示例会话体验：
+浏览器打开 **http://127.0.0.1:4173/**，建议依次点击左侧 4 份示例会话体验：
 1. **登录会话过期修复与边界校验（契约样本）**：查看三泳道时间轴、模型请求计时（TTFT / 生成耗时 / 吞吐量）、思考过程折叠与父子调用关系。
-2. **修复 demo-app 会话过期边界缺陷并验证测试全绿**：查看 Codebase Agent 实际执行的工具调用、审批节点、补丁修复与回归测试过程。
-3. **阅读 1_login_demo 仓库，梳理登录链路并输出说明文档**：查看代码检索、文件阅读与「对话」页签还原效果。
+2. **多轮对话：定位会话边界缺陷并追加回归测试（契约样本）**：查看 **2 轮用户输入**（`轮次 2` / `调用 8`）与按轮次筛选效果，直观对比用户轮次、模型请求次数与工具调用次数。
+3. **修复 demo-app 会话过期边界缺陷并验证测试全绿**：查看 Codebase Agent 实际执行的工具调用、审批节点、补丁修复与回归测试过程。
+4. **阅读 1_login_demo 仓库，梳理登录链路并输出说明文档**：查看代码检索、文件阅读与「对话」页签还原效果。
 
 > 也可点击左侧「导入 JSON / JSONL」按钮，选择本地标准轨迹 JSON 或作业三 JSONL 文件进行浏览器本地解析展示。
 
@@ -58,6 +59,9 @@ npm --prefix trace-viewer/frontend run preview
 ### 3. 「对话」还原视图（支持一键跳转对应轨迹节点）
 ![对话还原视图](docs/screenshots/03-conversation-view.png)
 
+### 4. 多轮连续对话轨迹（`轮次 2` · `调用 8` · 自适应时间轴刻度）
+![多轮对话轨迹](docs/screenshots/04-multi-turn-trace.png)
+
 ---
 
 ## 四、示例数据与来源说明（`trace-viewer/sample-traces/`）
@@ -69,6 +73,7 @@ npm --prefix trace-viewer/frontend run preview
 | `01-contract-demo.json` | 人工构造的标准契约演示样本 | 7 | 展示完整模型计时指标（TTFT `1.52 秒`、生成耗时 `1.88 秒`、吞吐量 `77.1 tok/s`、思考过程与分项 Token）；其模型计时与 Token 为预设演示值，用于验证展示口径 |
 | `02-mock-run-fix-session.json` | Codebase Agent 离线脚本实测导出 | 21 | 在隔离工作区真实执行测试、读代码、打补丁与回归验证，终态 `completed`，步骤 `1..21` 严格按时间顺序递增 |
 | `03-mock-run-understand-login.json` | Codebase Agent 离线脚本实测导出 | 18 | 在隔离工作区真实执行代码检索、目录读取与文档生成，终态 `completed`，父子关联精确 |
+| `04-multi-turn-demo.json` | 人工构造的多轮连续对话契约样本 | 8（2 轮） | 展示第 1 轮排查根因 + 第 2 轮修复回归的两轮对话结构（4 模型 + 4 工具），验证用户轮次、模型请求与工具调用的区分及按轮次筛选 |
 
 > **指标缺失说明**：Mock 离线脚本模式不请求在线大模型，因此模型节点不伪造 Token 与 TTFT，对应字段在界面中统一展示为 `—`（符合数据真实性原则）。
 
@@ -154,9 +159,9 @@ npm --prefix trace-viewer/frontend run lint && npm --prefix trace-viewer/fronten
 | 模块 | 测试文件 | 通过用例 | 行覆盖率 | 分支覆盖率 |
 | :--- | :---: | :---: | :---: | :---: |
 | `codebase` | 14 | 98 / 98 | — | — |
-| `trace-viewer/backend` | 3 | 21 / 21 | **86.30%** | **75.31%** |
-| `trace-viewer/frontend` | 4 | 17 / 17 | **81.83%** | **63.98%** |
-| **合计（含 T01–T37）** | **21** | **136 / 136** | **≥ 80%** | **通过** |
+| `trace-viewer/backend` | 3 | 22 / 22 | **86.33%** | **75.45%** |
+| `trace-viewer/frontend` | 4 | 17 / 17 | **82.17%** | **66.31%** |
+| **合计（含 T01–T37）** | **21** | **137 / 137** | **≥ 80%** | **通过** |
 
 ---
 
@@ -171,7 +176,7 @@ chatpter05/
 ├── trace-viewer/                 # 轨迹图可视化应用与脱敏示例
 │   ├── backend/                  # 监控与三表聚合后端（Node.js 22 + TS + SSE + SQLite）
 │   ├── frontend/                 # 轨迹图可视化前端（Vue 3 + TS + Vite + Pinia + Element Plus）
-│   └── sample-traces/            # 3 份脱敏示例轨迹 JSON
+│   └── sample-traces/            # 4 份脱敏示例轨迹 JSON（含单轮/多轮契约样本与 2 份 Mock 实测）
 └── docs/                         # software-delivery 流水线文档与运行截图
     ├── requirements/             # 需求规格说明
     ├── plans/                    # WP-001~004 / TASK-001~003 / DES-001~003

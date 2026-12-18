@@ -152,4 +152,15 @@ describe('TraceSanitizer (T12, T16)', () => {
     combined += zhStreamer.flush();
     expect(combined).toBe(zh);
   });
+
+  it('truncates deeply nested objects (>20 levels) instead of returning raw unsanitized secrets', () => {
+    let deep: Record<string, unknown> = { api_key: 'sk-deepsecret1234567890' };
+    for (let i = 0; i < 25; i += 1) {
+      deep = { child: deep };
+    }
+    const clean = sanitizeValue(deep);
+    const serialized = JSON.stringify(clean);
+    expect(serialized).toContain('[truncated: max depth exceeded]');
+    expect(serialized).not.toContain('sk-deepsecret1234567890');
+  });
 });

@@ -1,7 +1,7 @@
 <template>
   <section class="timeline-card" aria-label="三泳道时间轴总览">
     <div class="timeline-header">
-      <div class="ticks-track" :style="{ width: `${zoomLevel * 100}%` }">
+      <div ref="ticksTrackRef" class="ticks-track">
         <span
           v-for="tick in ticks"
           :key="tick.pct"
@@ -58,7 +58,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { TraceEvent } from '@/types/trace';
 import { formatDurationShort, formatOffset } from '@/utils/format';
 import { buildSwimlaneLayouts, buildTimeTicks } from '@/utils/timeline';
@@ -78,11 +78,39 @@ const emit = defineEmits<{
   (e: 'zoom', level: number): void;
 }>();
 
+const ticksTrackRef = ref<HTMLElement | null>(null);
+const trackWidthPx = ref(480);
+let resizeObserver: ResizeObserver | null = null;
+
+onMounted(() => {
+  const el = ticksTrackRef.value;
+  if (!el) return;
+  if (el.clientWidth > 0) trackWidthPx.value = el.clientWidth;
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w && w > 0) trackWidthPx.value = w;
+    });
+    resizeObserver.observe(el);
+  }
+});
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect();
+  resizeObserver = null;
+});
+
 const lanes = computed(() =>
   buildSwimlaneLayouts(props.events, props.sessionStartMs, props.totalDurationMs),
 );
 
-const ticks = computed(() => buildTimeTicks(props.totalDurationMs, 5));
+// 根据实际可用宽度动态计算刻度数量（每个刻度至少预留 95px），防止窄屏下刻度互相重叠
+const dynamicTickCount = computed(() => {
+  const maxByWidth = Math.floor(trackWidthPx.value / 95);
+  return Math.max(2, Math.min(5, maxByWidth));
+});
+
+const ticks = computed(() => buildTimeTicks(props.totalDurationMs, dynamicTickCount.value));
 
 function blockTooltip(evt: TraceEvent): string {
   const offset = formatOffset(evt.startTimeMs, props.sessionStartMs);
@@ -112,6 +140,8 @@ function blockTooltip(evt: TraceEvent): string {
   height: 16px;
   margin-left: 44px;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .tick-label {

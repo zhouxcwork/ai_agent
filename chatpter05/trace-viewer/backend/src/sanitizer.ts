@@ -29,7 +29,10 @@ export function sanitizeString(input: string): string {
 }
 
 export function sanitizeValue<T>(value: T, depth = 0): T {
-  if (depth > 20 || value === null || value === undefined) {
+  if (depth > 20) {
+    return '[truncated: max depth exceeded]' as unknown as T;
+  }
+  if (value === null || value === undefined) {
     return value;
   }
   if (typeof value === 'string') {

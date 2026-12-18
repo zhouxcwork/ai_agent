@@ -6,12 +6,17 @@
       <span class="kv-v mono">{{ formatTimestampMs(event.startTimeMs) }}</span>
 
       <span class="kv-k">结束时间</span>
-      <span class="kv-v mono">{{ formatTimestampMs(event.endTimeMs) }}</span>
+      <span class="kv-v mono">
+        {{ event.endTimeMs === null && event.status !== 'running' ? '未知' : formatTimestampMs(event.endTimeMs) }}
+      </span>
 
       <span class="kv-k">总时长</span>
       <span class="kv-v mono">
-        {{ formatDuration(event.durationMs) }}
-        <span v-if="event.metrics?.estimated" class="muted">（估算）</span>
+        <template v-if="event.endTimeMs === null && event.status !== 'running'">未知</template>
+        <template v-else>
+          {{ formatDuration(event.durationMs) }}
+          <span v-if="event.metrics?.estimated" class="muted">（估算）</span>
+        </template>
       </span>
 
       <span class="kv-k">首 Token 延迟</span>

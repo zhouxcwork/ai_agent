@@ -46,7 +46,7 @@
           <span v-else-if="evt.status === 'waiting'" class="wait-pill">待批</span>
           <span v-else-if="evt.status === 'running'" class="run-pill">运行中</span>
           <span class="offset-text">{{ formatOffset(evt.startTimeMs, sessionStartMs) }}</span>
-          <span class="dur-pill">{{ formatDurationShort(evt.durationMs) }}</span>
+          <span class="dur-pill">{{ formatEventDuration(evt) }}</span>
         </span>
       </button>
     </div>
@@ -77,6 +77,11 @@ const rowRefs = new Map<string, HTMLElement>();
 function setRowRef(id: string, el: HTMLElement | null): void {
   if (el) rowRefs.set(id, el);
   else rowRefs.delete(id);
+}
+
+function formatEventDuration(evt: TraceEvent): string {
+  if (evt.endTimeMs === null && evt.status !== 'running') return '未知';
+  return formatDurationShort(evt.durationMs);
 }
 
 watch(
@@ -114,6 +119,8 @@ watch(
   align-items: center;
   gap: 8px;
   width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
   border: none;
   border-left: 3px solid transparent;
   background: transparent;
@@ -204,6 +211,7 @@ watch(
 .content-col {
   flex: 1;
   min-width: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -213,6 +221,10 @@ watch(
   font-size: 12px;
   font-weight: 600;
   flex-shrink: 0;
+  max-width: 148px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text-primary);
 }
 
@@ -238,8 +250,11 @@ watch(
 .meta-col {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
+  min-width: 112px;
   flex-shrink: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
