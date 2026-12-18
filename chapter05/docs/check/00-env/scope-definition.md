@@ -1,6 +1,6 @@
 # 阶段0：范围定义（Scope Definition）
 
-- **工程根目录**：`<project-root>/chatpter05`（已脱敏，不含本机绝对路径）
+- **工程根目录**：`<project-root>/chapter05`（已脱敏，不含本机绝对路径）
 - **交付模式**：`--type=feature`、`--arch=monolith`
 - **自定义目录参数（收敛至 `docs/`，保持 `trace-viewer/`）**：
   - `--requirements-dir`: `docs/requirements/`（1 份核心需求文档，7 项 FR + 4 项 NFR）

@@ -4,7 +4,7 @@
 - **工作包编号**：WP-002
 - **关联需求**：FR-01、FR-05、FR-06、NFR-01、NFR-03
 - **负责角色**：后端开发
-- **目标目录**：`chatpter05/trace-viewer/backend/`
+- **目标目录**：`chapter05/trace-viewer/backend/`
 
 ## 2. 功能范围
 构建轻量级 Node.js 22 + TypeScript 监控与轨迹聚合服务（零外部第三方运行时依赖，仅监听 `127.0.0.1`）：

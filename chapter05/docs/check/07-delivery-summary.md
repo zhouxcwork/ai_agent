@@ -1,7 +1,7 @@
 # 阶段7：交付汇总报告（docs/check/07-delivery-summary.md · 终审 V4 最终版）
 
 ## 1. 交付总览
-- **项目名称**：作业五 — Agent 对话轨迹图可视化系统（`chatpter05`）
+- **项目名称**：作业五 — Agent 对话轨迹图可视化系统（`chapter05`）
 - **交付日期**：2026-12-18
 - **终审复核状态**：✅ **独立终审 V2–V4、交付文档评审与模拟老师验收建议已全部收敛并通过全量回归（137/137）**
 
@@ -10,10 +10,10 @@
 | 编号 | 作业要求交付物 | 本项目落点 | 状态 |
 | :---: | :--- | :--- | :---: |
 | 1 | 项目源码或完整实现文件 | `codebase/`（自包含与采集增强，原始样本已恢复干净）、`trace-viewer/backend/`、`trace-viewer/frontend/` | ✅ 齐备 |
-| 2 | README 文档（运行方式、依赖与使用说明） | `chatpter05/README.md` + `.env.example` | ✅ 齐备 |
+| 2 | README 文档（运行方式、依赖与使用说明） | `chapter05/README.md` + `.env.example` | ✅ 齐备 |
 | 3 | 示例数据或演示入口 | `trace-viewer/sample-traces/`：`01-contract-demo.json`（7 调用单轮契约样本）、`02-mock-run-fix-session.json`（21 调用隔离采样）、`03-mock-run-understand-login.json`（18 调用隔离采样）、`04-multi-turn-demo.json`（2 轮 8 调用多轮对话契约样本） | ✅ 齐备 |
 | 4 | 运行截图或录屏 | `docs/screenshots/01-trace-model-inspector.png`、`02-trace-live-tool-detail.png`、`03-conversation-view.png`、`04-multi-turn-trace.png` | ✅ 齐备 |
-| 5 | 简要说明文档（轨迹信息、设计思路、实现方式） | `chatpter05/README.md` + `docs/design/01~05` 全套设计文档 | ✅ 齐备 |
+| 5 | 简要说明文档（轨迹信息、设计思路、实现方式） | `chapter05/README.md` + `docs/design/01~05` 全套设计文档 | ✅ 齐备 |
 
 ## 3. 质量门禁最终结果
 

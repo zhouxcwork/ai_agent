@@ -6,7 +6,7 @@
 - **Node.js**：`>= 22.19.0`（提供稳定版内置 `node:sqlite` 与原生 `fetch`）
 - **包管理器**：`npm`（配套 `package-lock.json`）
 
-## 2. 被监控 Agent（`chatpter05/codebase`）
+## 2. 被监控 Agent（`chapter05/codebase`）
 - 沿用 `project3/v2` 锁定依赖：
   - `@earendil-works/pi-agent-core` / `@earendil-works/pi-ai` / `@earendil-works/pi-coding-agent`：`0.87.1`
   - `commander`、`typebox`、`yaml`、`tsx`、`typescript`、`vitest`

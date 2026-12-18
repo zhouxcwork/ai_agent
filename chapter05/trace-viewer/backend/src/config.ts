@@ -18,7 +18,7 @@ const defaultBackendRoot = resolve(currentDir, '..');
 const defaultChapterRoot = resolve(defaultBackendRoot, '../..');
 
 /**
- * 自动加载 chatpter05/.env（与 codebase/src/cli.ts 约定一致）：
+ * 自动加载 chapter05/.env（与 codebase/src/cli.ts 约定一致）：
  * 仅填充当前进程尚未设置的变量，不覆盖显式传入的环境变量。
  */
 export function loadProjectEnv(env: NodeJS.ProcessEnv = process.env, envPath = resolve(defaultChapterRoot, '.env')): void {

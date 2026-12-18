@@ -4,7 +4,7 @@
 - **关联系统设计**：`docs/design/02-system-architecture.md`、`docs/design/03-data-model-design.md`、`docs/check/01-requirements.md`
 
 ## 1. 采样与脱敏流程（解决 M04、M07）
-1. **独立干净账本采样**：使用临时干净 DB 路径（或清空运行库后）在 `chatpter05/codebase` 跑通完整无跳步轨迹：
+1. **独立干净账本采样**：使用临时干净 DB 路径（或清空运行库后）在 `chapter05/codebase` 跑通完整无跳步轨迹：
    - 必选：离线 `mock` 完整测试修复与审批流链路（`fix-session` + `--auto-approve`、`understand-login`）；
    - 推荐（本地配置 `DEEPSEEK_API_KEY` 时）：真实模型多步探索任务（`real` / `auto`），采集真实 TTFT、生成耗时与单步 Token；
 2. 通过后端 `GET /api/sessions/:id/export` 导出脱敏后的标准 JSON 覆盖更新 `trace-viewer/sample-traces/`；

@@ -1,7 +1,7 @@
 # 阶段1：需求理解与追溯摘要
 
 ## 1. 核心目标回顾
-基于 `software-delivery` 技能包完成作业五「Agent 对话轨迹图可视化」：对接本地 `chatpter05/codebase`（基于 `pi-agent-core` 的 Codebase Agent），支持实时发起新会话监控、读取历史 SQLite 账本、以及导入/浏览脱敏离线示例，以对标 DeepSeek Harness 的三泳道时间轴 + 调用流 + 详情抽屉形态，直观呈现对话总运行时长、轮次与每次调用的起止时间及内容。
+基于 `software-delivery` 技能包完成作业五「Agent 对话轨迹图可视化」：对接本地 `chapter05/codebase`（基于 `pi-agent-core` 的 Codebase Agent），支持实时发起新会话监控、读取历史 SQLite 账本、以及导入/浏览脱敏离线示例，以对标 DeepSeek Harness 的三泳道时间轴 + 调用流 + 详情抽屉形态，直观呈现对话总运行时长、轮次与每次调用的起止时间及内容。
 
 ## 2. 需求 → 工作包追溯矩阵
 

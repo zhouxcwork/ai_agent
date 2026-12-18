@@ -6,7 +6,7 @@
 - **负责角色**：前端开发
 
 ## 交付清单
-1. `chatpter05/trace-viewer/frontend/` 工程脚手架（Vue 3 + TypeScript + Vite + Pinia + Element Plus + Vitest + ESLint）；
+1. `chapter05/trace-viewer/frontend/` 工程脚手架（Vue 3 + TypeScript + Vite + Pinia + Element Plus + Vitest + ESLint）；
 2. 核心模块与组件：
    - 统一类型定义 `src/types/trace.ts` 与多格式导入适配器 `src/adapters/`；
    - API 与 SSE 客户端 `src/api/traceApi.ts`；

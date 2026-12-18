@@ -1,4 +1,4 @@
-# 作业五：Agent 对话轨迹图可视化系统（`chatpter05`）
+# 作业五：Agent 对话轨迹图可视化系统（`chapter05`）
 
 基于 `software-delivery` 规范构建的 **Agent 对话轨迹图可视化工作台**：支持三泳道时间轴（输入 / 模型 / 工具）、毫秒级请求计时（开始/结束时间、总时长、首 Token 延迟 TTFT、生成耗时、吞吐量）、调用流与父子关系追踪、对话还原、离线演示及本地实测监控。
 
@@ -11,7 +11,7 @@
 本项目内置 4 份脱敏示例轨迹，**无需配置模型 API Key、无需启动后端服务、无需准备数据库**，即可直接体验全部核心可视化功能。
 
 - **环境要求**：Node.js `>= 22.19.0`（首次执行 `npm ci` 安装前端依赖需要联网）。
-- **工作目录约定**：本文所有命令均在 **当前 `README.md` 所在目录（`chatpter05/`）** 下执行。
+- **工作目录约定**：本文所有命令均在 **当前 `README.md` 所在目录（`chapter05/`）** 下执行。
 
 ```bash
 npm --prefix trace-viewer/frontend ci
@@ -81,7 +81,7 @@ npm --prefix trace-viewer/frontend run preview
 
 ## 五、完整模式运行指南（含实时发起新会话）
 
-以下命令均在 **`chatpter05/` 目录** 下执行。
+以下命令均在 **`chapter05/` 目录** 下执行。
 
 ### 1. 安装依赖（首次运行）
 
@@ -148,7 +148,7 @@ cp .env.example .env
 
 ## 七、自动化测试与验收结果
 
-在 `chatpter05/` 目录下可执行全量测试（详见 [docs/check/06-test.md](docs/check/06-test.md)）：
+在 `chapter05/` 目录下可执行全量测试（详见 [docs/check/06-test.md](docs/check/06-test.md)）：
 
 ```bash
 npm --prefix codebase test
@@ -168,7 +168,7 @@ npm --prefix trace-viewer/frontend run lint && npm --prefix trace-viewer/fronten
 ## 八、工程结构与交付文档索引
 
 ```text
-chatpter05/
+chapter05/
 ├── README.md                     # 本文件：老师快速验收、操作指南、截图与设计说明
 ├── .env.example                  # 可选真模型环境变量模板（不含真实密钥）
 ├── .gitignore                    # 已忽略 skills/、.env、node_modules/、本地 DB、workspaces/ 与根调试导出

@@ -4,7 +4,7 @@
 - **工作包编号**：WP-003
 - **关联需求**：FR-01、FR-02、FR-03、FR-04、FR-05、FR-06、FR-07、NFR-02、NFR-03
 - **负责角色**：前端开发
-- **目标目录**：`chatpter05/trace-viewer/frontend/`
+- **目标目录**：`chapter05/trace-viewer/frontend/`
 
 ## 2. 功能范围
 对标参考图（DeepSeek Harness 轨迹页）与 `frontend-spec.md`，基于 Vue 3 + TypeScript + Vite + Pinia + Element Plus 实现：

@@ -23,7 +23,7 @@ flowchart LR
         San[TraceSanitizer<br/>全链路路径与密钥脱敏]
     end
 
-    subgraph Agent["被监控 Agent（chatpter05/codebase）"]
+    subgraph Agent["被监控 Agent（chapter05/codebase）"]
         CLI[src/cli.ts agent<br/>--trace-id / --event-stream / --auto-approve]
         DB[(data/platform.db<br/>trace_events / audit_records / approvals)]
     end

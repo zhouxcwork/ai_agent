@@ -7,7 +7,7 @@ describe('TraceSanitizer (T12, T16)', () => {
       api_key: 'sk-1234567890abcdef',
       nested: {
         authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.secret',
-        workspace: '/Users/alice/projects/homework/chatpter05/codebase',
+        workspace: '/Users/alice/projects/homework/chapter05/codebase',
         winPath: 'C:\\Users\\alice\\work\\demo',
       },
       text: 'DEEPSEEK_API_KEY=sk-secret9876543210 in /home/bob/app',
