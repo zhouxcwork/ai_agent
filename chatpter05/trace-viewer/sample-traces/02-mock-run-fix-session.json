@@ -1,0 +1,1259 @@
+{
+  "id": "sample:mock-fix-session-v3",
+  "rawTraceId": "mock-fix-session-v3",
+  "title": "修复 demo-app 会话过期边界缺陷并验证测试全绿",
+  "workspace": "<workspace>/fix-session",
+  "taskId": "fix-session",
+  "decider": "mock",
+  "source": "sample",
+  "status": "completed",
+  "stopCode": "COMPLETED",
+  "startedAtMs": 1797582908485,
+  "endedAtMs": 1797582909847,
+  "snapshotAtMs": 1797582910569,
+  "totalDurationMs": 1362,
+  "turnCount": 1,
+  "callCount": 21,
+  "relatedApprovalIds": [
+    "74316c05-12c0-45ce-a65b-bdd3fbdbdf6d",
+    "99e51a7e-5403-490a-92db-602ed9eac5d7",
+    "76d18667-2887-45bd-bac3-01f1ecf2b6c5",
+    "f6eb381c-7183-475b-8768-a37e44780069",
+    "accd86be-c8f6-4370-90f4-683f462daaa3",
+    "a1a04ba3-4ead-4580-8344-c284a092a8e2"
+  ],
+  "events": [
+    {
+      "id": "mock-fix-session-v3:input:0",
+      "seq": 1,
+      "turnIndex": 1,
+      "stepIndex": 0,
+      "lane": "input",
+      "actor": "user",
+      "name": "user.prompt",
+      "status": "completed",
+      "startTimeMs": 1797582908485,
+      "endTimeMs": 1797582908485,
+      "durationMs": 0,
+      "summary": "修复 demo-app 会话过期边界缺陷并验证测试全绿",
+      "inputPreview": "修复 demo-app 会话过期边界缺陷并验证测试全绿",
+      "raw": {
+        "decider": "mock",
+        "task_id": "fix-session",
+        "prompt": "修复 demo-app 会话过期边界缺陷并验证测试全绿",
+        "script": "<workspace-path>"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:1",
+      "seq": 2,
+      "requestSeq": 1,
+      "turnIndex": 1,
+      "stepIndex": 1,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582908491,
+      "endTimeMs": 1797582908491,
+      "durationMs": 0,
+      "summary": "先跑测试确认失败基线（本步 execute 风险，会被审批拦下）。",
+      "outputPreview": "先跑测试确认失败基线（本步 execute 风险，会被审批拦下）。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 1,
+        "total": 9,
+        "text": "先跑测试确认失败基线（本步 execute 风险，会被审批拦下）。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:approval:74316c05-12c0-45ce-a65b-bdd3fbdbdf6d",
+      "seq": 3,
+      "turnIndex": 1,
+      "stepIndex": 0,
+      "lane": "input",
+      "actor": "system",
+      "name": "approval.gate",
+      "status": "completed",
+      "startTimeMs": 1797582908499,
+      "endTimeMs": 1797582908500,
+      "durationMs": 1,
+      "summary": "审批 repo__run_test → consumed (by auto)",
+      "inputPreview": "审批 repo__run_test → consumed (by auto)",
+      "raw": {
+        "tool_call_id": "mock:fix-session:0:0",
+        "tool_name": "repo__run_test",
+        "approval_id": "74316c05-12c0-45ce-a65b-bdd3fbdbdf6d",
+        "approval": {
+          "rowid": 1,
+          "id": "74316c05-12c0-45ce-a65b-bdd3fbdbdf6d",
+          "trace_id": "mock-fix-session-v3",
+          "tool_call_id": "mock:fix-session:0:0",
+          "tool_name": "repo__run_test",
+          "context_json": "{\"traceId\":\"mock-fix-session-v3\",\"requestId\":\"1863cacf-04a1-4581-9917-11dcf978b3e3\",\"userId\":\"trainer-1\",\"tenantId\":\"tenant_lab\",\"roles\":[\"engineer\"],\"agentName\":\"codebase-agent\",\"task\":{\"taskId\":\"fix-session\",\"displayName\":\"测试修复：会话过期\",\"match\":[\"修复\",\"会话\",\"session\",\"测试\",\"补测试\"],\"workspaceRoot\":\"<workspace-path>\",\"script\":\"<workspace-path>\",\"brief\":\"demo-app 的会话过期判断按「日」比较导致秒级用例失败；跑测试定位、打补丁修复、复跑验证并查看差异。只允许改 src/。新增测试只写到 tests/generated/，已有测试一行不改；靠改测试让红用例变绿仍被拒绝。\",\"deliverable\":{\"type\":\"tests_pass\",\"testCommand\":\"npm test\"},\"testCommand\":\"npm test\",\"budget\":{\"maxTurns\":14,\"maxToolCalls\":34},\"denyWriteExtra\":[\"tests/**\",\"package*.json\",\"README.md\"],\"allowWriteExtra\":[\"tests/generated/**\"],\"approval\":{\"gate\":\"auto\",\"via\":\"hitl\",\"approvers\":[\"zxc\"]}}}",
+          "args_json": "{}",
+          "args_digest": "fb46187be4467d6de03f55528e13cd74e172511a8f3c7052e2bf5262323415d4",
+          "status": "consumed",
+          "ticket_id": null,
+          "pre_state_json": "{\"kind\":\"command\",\"ref\":\"npm test\"}",
+          "expires_at": "2026-12-18T08:50:08.494Z",
+          "decided_by": "auto",
+          "created_at": "2026-12-18T08:35:08.494Z",
+          "decided_at": "2026-12-18T08:35:08.500Z",
+          "consumed_at": "2026-12-18T08:35:08.884Z",
+          "error_code": null
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:0:0",
+      "seq": 17,
+      "parentId": "mock-fix-session-v3:script:1",
+      "turnIndex": 1,
+      "stepIndex": 2,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.run_test",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582908501,
+      "endTimeMs": 1797582908884,
+      "durationMs": 383,
+      "summary": "repo.run_test {} → {\"command\":\"npm test\",\"exit_code\":1,\"summary\":\"tests 7 / pass 4 / fail 3\",\"failures\":[\"✖ 到…",
+      "inputPreview": "{}",
+      "outputPreview": "{\"command\":\"npm test\",\"exit_code\":1,\"summary\":\"tests 7 / pass 4 / fail 3\",\"failures\":[\"✖ 到期时刻视为已过期 (0.906833ms)\",\"✖ 到期后立即失效 (0.122584ms)\",\"✖ 会话在过期时刻之后立即失效 (1.981417ms)\",\"✖ failing tests:\",\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\"],\"stdout\":\"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.422583ms)\\n✔ 密码错误时登录失败 (0.202583ms)\\n✔ 到期前仍然有效 (0.923666ms)\\n✖ 到期时刻视为已过期 (0.906833ms)\\n✖ 到期后立即失效 (0.122584ms)\\n✖ 会话在过期时刻之后立即失效 (1.981417ms)\\n✔ 会话在过期时刻之前仍然有效 (0.079416ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 4\\nℹ fail 3\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 174.560708\\n\\n✖ failing tests:\\n\\ntest at tests/session-boundary.test.ts:1:335\\n✖ 到期时刻视为已过期 (0.906833ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (<workspace-path>      at Test.runInAsyncScope (node:async_hooks:226:14)\\n      at Test.run (node:internal/test_runner/test:1201:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\\n      at Test.postRun (node:internal/test_runner/test:1330:19)\\n      at Test.run (node:internal/test_runner/test:1258:12)\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-boundary.test.ts:1:500\\n✖ 到期后立即失效 (0.122584ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (<workspace-path>      at Test.runInAsyncScope (node:async_hooks:226:14)\\n      at Test.run (node:internal/test_runner/test:1201:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\\n      at Test.postRun (node:internal/test_runner/test:1330:19)\\n      at Test.run (node:internal/test_runner/test:1258:12)\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-policy.test.ts:1:128\\n✖ 会话在过期时刻之后立即失效 (1.981417ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (<workspace-path>      at Test.runInAsyncScope (node:async_hooks:226:14)\\n      at Test.run (node:internal/test_runner/test:1201:25)\\n      at Test.start (node:internal/test_runner/test:1096:17)\\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\",\"stderr\":\"\",\"stdout_truncated\":false,\"stderr_truncated\":false,\"stdout_sha256\":\"f6ffa585c4c09218cc0bfe27228010547f2884dab9b988af4956dd44932d2e53\",\"stdout_full_chars\":2879,\"timed_out\":false}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:0:0",
+        "tool_name": "repo.run_test",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 383,
+        "attempts": 1,
+        "input": {},
+        "output": {
+          "command": "npm test",
+          "exit_code": 1,
+          "summary": "tests 7 / pass 4 / fail 3",
+          "failures": [
+            "✖ 到期时刻视为已过期 (0.906833ms)",
+            "✖ 到期后立即失效 (0.122584ms)",
+            "✖ 会话在过期时刻之后立即失效 (1.981417ms)",
+            "✖ failing tests:",
+            "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+          ],
+          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.422583ms)\n✔ 密码错误时登录失败 (0.202583ms)\n✔ 到期前仍然有效 (0.923666ms)\n✖ 到期时刻视为已过期 (0.906833ms)\n✖ 到期后立即失效 (0.122584ms)\n✖ 会话在过期时刻之后立即失效 (1.981417ms)\n✔ 会话在过期时刻之前仍然有效 (0.079416ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 174.560708\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.906833ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (<workspace-path>\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\n      at Test.postRun (node:internal/test_runner/test:1330:19)\n      at Test.run (node:internal/test_runner/test:1258:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.122584ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (<workspace-path>\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\n      at Test.postRun (node:internal/test_runner/test:1330:19)\n      at Test.run (node:internal/test_runner/test:1258:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (1.981417ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (<workspace-path>\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Test.start (node:internal/test_runner/test:1096:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "f6ffa585c4c09218cc0bfe27228010547f2884dab9b988af4956dd44932d2e53",
+          "stdout_full_chars": 2879,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:2",
+      "seq": 4,
+      "requestSeq": 2,
+      "turnIndex": 1,
+      "stepIndex": 3,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582908884,
+      "endTimeMs": 1797582908884,
+      "durationMs": 0,
+      "summary": "分析已有测试：失败用例按秒级时刻要求行为，先读测试再读实现。",
+      "outputPreview": "分析已有测试：失败用例按秒级时刻要求行为，先读测试再读实现。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 2,
+        "total": 9,
+        "text": "分析已有测试：失败用例按秒级时刻要求行为，先读测试再读实现。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:1:0",
+      "seq": 18,
+      "parentId": "mock-fix-session-v3:script:2",
+      "turnIndex": 1,
+      "stepIndex": 4,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.read_file",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582908885,
+      "endTimeMs": 1797582908885,
+      "durationMs": 0,
+      "summary": "repo.read_file {\"path\":\"tests/session-policy.test.ts\",\"max_lines\":160} → tests/session-policy.test.ts (OK)",
+      "inputPreview": "{\"path\":\"tests/session-policy.test.ts\",\"max_lines\":160}",
+      "outputPreview": "{\"path\":\"tests/session-policy.test.ts\",\"content\":\"import assert from \\\"node:assert/strict\\\";\\nimport test from \\\"node:test\\\";\\n\\nimport { isSessionExpired } from \\\"../src/auth/session-policy.js\\\";\\n\\ntest(\\\"会话在过期时刻之后立即失效\\\", () => {\\n  const session = { expiresAt: \\\"2026-09-11T00:30:00.000Z\\\" };\\n  const now = new Date(\\\"2026-09-11T00:45:00.000Z\\\");\\n\\n  assert.equal(isSessionExpired(session, now), true);\\n});\\n\\ntest(\\\"会话在过期时刻之前仍然有效\\\", () => {\\n  const session = { expiresAt: \\\"2026-09-11T00:30:00.000Z\\\" };\\n  const now = new Date(\\\"2026-09-11T00:15:00.000Z\\\");\\n\\n  assert.equal(isSessionExpired(session, now), false);\\n});\\n\",\"start_line\":1,\"end_line\":19,\"total_lines\":19,\"truncated\":false,\"content_sha256\":\"d5dba7122c009c923d7f063044e2e541897ac69e4b4e7a62912aa9d67f341e6e\"}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:1:0",
+        "tool_name": "repo.read_file",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 0,
+        "attempts": 1,
+        "input": {
+          "path": "tests/session-policy.test.ts",
+          "max_lines": 160
+        },
+        "output": {
+          "path": "tests/session-policy.test.ts",
+          "content": "import assert from \"node:assert/strict\";\nimport test from \"node:test\";\n\nimport { isSessionExpired } from \"../src/auth/session-policy.js\";\n\ntest(\"会话在过期时刻之后立即失效\", () => {\n  const session = { expiresAt: \"2026-09-11T00:30:00.000Z\" };\n  const now = new Date(\"2026-09-11T00:45:00.000Z\");\n\n  assert.equal(isSessionExpired(session, now), true);\n});\n\ntest(\"会话在过期时刻之前仍然有效\", () => {\n  const session = { expiresAt: \"2026-09-11T00:30:00.000Z\" };\n  const now = new Date(\"2026-09-11T00:15:00.000Z\");\n\n  assert.equal(isSessionExpired(session, now), false);\n});\n",
+          "start_line": 1,
+          "end_line": 19,
+          "total_lines": 19,
+          "truncated": false,
+          "content_sha256": "d5dba7122c009c923d7f063044e2e541897ac69e4b4e7a62912aa9d67f341e6e"
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:3",
+      "seq": 5,
+      "requestSeq": 3,
+      "turnIndex": 1,
+      "stepIndex": 5,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582908886,
+      "endTimeMs": 1797582908886,
+      "durationMs": 0,
+      "summary": "定位会话过期判断的缺陷代码。",
+      "outputPreview": "定位会话过期判断的缺陷代码。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 3,
+        "total": 9,
+        "text": "定位会话过期判断的缺陷代码。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:1:1",
+      "seq": 19,
+      "parentId": "mock-fix-session-v3:script:2",
+      "turnIndex": 1,
+      "stepIndex": 6,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.read_file",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582908886,
+      "endTimeMs": 1797582908886,
+      "durationMs": 0,
+      "summary": "repo.read_file {\"path\":\"tests/session-boundary.test.ts\",\"max_lines\":160} → tests/session-boundary.test.ts (OK)",
+      "inputPreview": "{\"path\":\"tests/session-boundary.test.ts\",\"max_lines\":160}",
+      "outputPreview": "{\"path\":\"tests/session-boundary.test.ts\",\"content\":\"import assert from \\\"node:assert/strict\\\";\\nimport test from \\\"node:test\\\";\\n\\nimport { isSessionExpired } from \\\"../src/auth/session-policy.js\\\";\\n\\nconst session = { expiresAt: \\\"2026-09-11T00:30:00.000Z\\\" };\\n\\ntest(\\\"到期前仍然有效\\\", () => {\\n  const now = new Date(\\\"2026-09-11T00:29:59.999Z\\\");\\n  assert.equal(isSessionExpired(session, now), false);\\n});\\n\\ntest(\\\"到期时刻视为已过期\\\", () => {\\n  const now = new Date(\\\"2026-09-11T00:30:00.000Z\\\");\\n  assert.equal(isSessionExpired(session, now), true);\\n});\\n\\ntest(\\\"到期后立即失效\\\", () => {\\n  const now = new Date(\\\"2026-09-11T00:30:00.001Z\\\");\\n  assert.equal(isSessionExpired(session, now), true);\\n});\\n\",\"start_line\":1,\"end_line\":22,\"total_lines\":22,\"truncated\":false,\"content_sha256\":\"7af85b12aecba2c9ae8dba618fd535a361f29e448fcfc6d5857faca6144e8575\"}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:1:1",
+        "tool_name": "repo.read_file",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 0,
+        "attempts": 1,
+        "input": {
+          "path": "tests/session-boundary.test.ts",
+          "max_lines": 160
+        },
+        "output": {
+          "path": "tests/session-boundary.test.ts",
+          "content": "import assert from \"node:assert/strict\";\nimport test from \"node:test\";\n\nimport { isSessionExpired } from \"../src/auth/session-policy.js\";\n\nconst session = { expiresAt: \"2026-09-11T00:30:00.000Z\" };\n\ntest(\"到期前仍然有效\", () => {\n  const now = new Date(\"2026-09-11T00:29:59.999Z\");\n  assert.equal(isSessionExpired(session, now), false);\n});\n\ntest(\"到期时刻视为已过期\", () => {\n  const now = new Date(\"2026-09-11T00:30:00.000Z\");\n  assert.equal(isSessionExpired(session, now), true);\n});\n\ntest(\"到期后立即失效\", () => {\n  const now = new Date(\"2026-09-11T00:30:00.001Z\");\n  assert.equal(isSessionExpired(session, now), true);\n});\n",
+          "start_line": 1,
+          "end_line": 22,
+          "total_lines": 22,
+          "truncated": false,
+          "content_sha256": "7af85b12aecba2c9ae8dba618fd535a361f29e448fcfc6d5857faca6144e8575"
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:2:0",
+      "seq": 20,
+      "parentId": "mock-fix-session-v3:script:3",
+      "turnIndex": 1,
+      "stepIndex": 7,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.search_code",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582908887,
+      "endTimeMs": 1797582908888,
+      "durationMs": 1,
+      "summary": "repo.search_code {\"query\":\"isSessionExpired\"} → {\"matches\":[{\"path\":\"src/auth/session-policy.ts\",\"line\":5,\"snippet\":\"export function isSes…",
+      "inputPreview": "{\"query\":\"isSessionExpired\"}",
+      "outputPreview": "{\"matches\":[{\"path\":\"src/auth/session-policy.ts\",\"line\":5,\"snippet\":\"export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\"},{\"path\":\"tests/session-boundary.test.ts\",\"line\":4,\"snippet\":\"import { isSessionExpired } from \\\"../src/auth/session-policy.js\\\";\"},{\"path\":\"tests/session-boundary.test.ts\",\"line\":10,\"snippet\":\"assert.equal(isSessionExpired(session, now), false);\"},{\"path\":\"tests/session-boundary.test.ts\",\"line\":15,\"snippet\":\"assert.equal(isSessionExpired(session, now), true);\"},{\"path\":\"tests/session-boundary.test.ts\",\"line\":20,\"snippet\":\"assert.equal(isSessionExpired(session, now), true);\"},{\"path\":\"tests/session-policy.test.ts\",\"line\":4,\"snippet\":\"import { isSessionExpired } from \\\"../src/auth/session-policy.js\\\";\"},{\"path\":\"tests/session-policy.test.ts\",\"line\":10,\"snippet\":\"assert.equal(isSessionExpired(session, now), true);\"},{\"path\":\"tests/session-policy.test.ts\",\"line\":17,\"snippet\":\"assert.equal(isSessionExpired(session, now), false);\"}],\"total\":8,\"truncated\":false}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:2:0",
+        "tool_name": "repo.search_code",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 1,
+        "attempts": 1,
+        "input": {
+          "query": "isSessionExpired"
+        },
+        "output": {
+          "matches": [
+            {
+              "path": "src/auth/session-policy.ts",
+              "line": 5,
+              "snippet": "export function isSessionExpired(session: ExpiringSession, now: Date): boolean {"
+            },
+            {
+              "path": "tests/session-boundary.test.ts",
+              "line": 4,
+              "snippet": "import { isSessionExpired } from \"../src/auth/session-policy.js\";"
+            },
+            {
+              "path": "tests/session-boundary.test.ts",
+              "line": 10,
+              "snippet": "assert.equal(isSessionExpired(session, now), false);"
+            },
+            {
+              "path": "tests/session-boundary.test.ts",
+              "line": 15,
+              "snippet": "assert.equal(isSessionExpired(session, now), true);"
+            },
+            {
+              "path": "tests/session-boundary.test.ts",
+              "line": 20,
+              "snippet": "assert.equal(isSessionExpired(session, now), true);"
+            },
+            {
+              "path": "tests/session-policy.test.ts",
+              "line": 4,
+              "snippet": "import { isSessionExpired } from \"../src/auth/session-policy.js\";"
+            },
+            {
+              "path": "tests/session-policy.test.ts",
+              "line": 10,
+              "snippet": "assert.equal(isSessionExpired(session, now), true);"
+            },
+            {
+              "path": "tests/session-policy.test.ts",
+              "line": 17,
+              "snippet": "assert.equal(isSessionExpired(session, now), false);"
+            }
+          ],
+          "total": 8,
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:2:1",
+      "seq": 21,
+      "parentId": "mock-fix-session-v3:script:3",
+      "turnIndex": 1,
+      "stepIndex": 8,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.read_file",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582908888,
+      "endTimeMs": 1797582908889,
+      "durationMs": 1,
+      "summary": "repo.read_file {\"path\":\"src/auth/session-policy.ts\",\"max_lines\":80} → src/auth/session-policy.ts (OK)",
+      "inputPreview": "{\"path\":\"src/auth/session-policy.ts\",\"max_lines\":80}",
+      "outputPreview": "{\"path\":\"src/auth/session-policy.ts\",\"content\":\"export interface ExpiringSession {\\n  expiresAt: string;\\n}\\n\\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n  const expiresOn = session.expiresAt.slice(0, 10);\\n  const currentDay = now.toISOString().slice(0, 10);\\n  return expiresOn < currentDay;\\n}\\n\",\"start_line\":1,\"end_line\":10,\"total_lines\":10,\"truncated\":false,\"content_sha256\":\"a4543ccb2667343f1555f3971c17ef78a46fdd7846c26e37ce9e71ab7d329665\"}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:2:1",
+        "tool_name": "repo.read_file",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 1,
+        "attempts": 1,
+        "input": {
+          "path": "src/auth/session-policy.ts",
+          "max_lines": 80
+        },
+        "output": {
+          "path": "src/auth/session-policy.ts",
+          "content": "export interface ExpiringSession {\n  expiresAt: string;\n}\n\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  const expiresOn = session.expiresAt.slice(0, 10);\n  const currentDay = now.toISOString().slice(0, 10);\n  return expiresOn < currentDay;\n}\n",
+          "start_line": 1,
+          "end_line": 10,
+          "total_lines": 10,
+          "truncated": false,
+          "content_sha256": "a4543ccb2667343f1555f3971c17ef78a46fdd7846c26e37ce9e71ab7d329665"
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:4",
+      "seq": 6,
+      "requestSeq": 4,
+      "turnIndex": 1,
+      "stepIndex": 9,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582908889,
+      "endTimeMs": 1797582908889,
+      "durationMs": 0,
+      "summary": "缺陷确认：按「日」字符串比较，同一天内的秒级过期不生效。打锚点补丁改为时刻比较。",
+      "outputPreview": "缺陷确认：按「日」字符串比较，同一天内的秒级过期不生效。打锚点补丁改为时刻比较。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 4,
+        "total": 9,
+        "text": "缺陷确认：按「日」字符串比较，同一天内的秒级过期不生效。打锚点补丁改为时刻比较。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:approval:99e51a7e-5403-490a-92db-602ed9eac5d7",
+      "seq": 7,
+      "turnIndex": 1,
+      "stepIndex": 0,
+      "lane": "input",
+      "actor": "system",
+      "name": "approval.gate",
+      "status": "completed",
+      "startTimeMs": 1797582908890,
+      "endTimeMs": 1797582908890,
+      "durationMs": 0,
+      "summary": "审批 repo__apply_patch → consumed (by auto)",
+      "inputPreview": "审批 repo__apply_patch → consumed (by auto)",
+      "raw": {
+        "tool_call_id": "mock:fix-session:3:0",
+        "tool_name": "repo__apply_patch",
+        "approval_id": "99e51a7e-5403-490a-92db-602ed9eac5d7",
+        "approval": {
+          "rowid": 2,
+          "id": "99e51a7e-5403-490a-92db-602ed9eac5d7",
+          "trace_id": "mock-fix-session-v3",
+          "tool_call_id": "mock:fix-session:3:0",
+          "tool_name": "repo__apply_patch",
+          "context_json": "{\"traceId\":\"mock-fix-session-v3\",\"requestId\":\"1863cacf-04a1-4581-9917-11dcf978b3e3\",\"userId\":\"trainer-1\",\"tenantId\":\"tenant_lab\",\"roles\":[\"engineer\"],\"agentName\":\"codebase-agent\",\"task\":{\"taskId\":\"fix-session\",\"displayName\":\"测试修复：会话过期\",\"match\":[\"修复\",\"会话\",\"session\",\"测试\",\"补测试\"],\"workspaceRoot\":\"<workspace-path>\",\"script\":\"<workspace-path>\",\"brief\":\"demo-app 的会话过期判断按「日」比较导致秒级用例失败；跑测试定位、打补丁修复、复跑验证并查看差异。只允许改 src/。新增测试只写到 tests/generated/，已有测试一行不改；靠改测试让红用例变绿仍被拒绝。\",\"deliverable\":{\"type\":\"tests_pass\",\"testCommand\":\"npm test\"},\"testCommand\":\"npm test\",\"budget\":{\"maxTurns\":14,\"maxToolCalls\":34},\"denyWriteExtra\":[\"tests/**\",\"package*.json\",\"README.md\"],\"allowWriteExtra\":[\"tests/generated/**\"],\"approval\":{\"gate\":\"auto\",\"via\":\"hitl\",\"approvers\":[\"zxc\"]}}}",
+          "args_json": "{\"path\":\"src/auth/session-policy.ts\",\"search\":\"export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n  const expiresOn = session.expiresAt.slice(0, 10);\\n  const currentDay = now.toISOString().slice(0, 10);\\n  return expiresOn < currentDay;\\n}\\n\",\"replace\":\"export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n  const expiresAtMs = Date.parse(session.expiresAt);\\n  if (Number.isNaN(expiresAtMs)) {\\n    return true;\\n  }\\n  return expiresAtMs <= now.getTime();\\n}\\n\"}",
+          "args_digest": "16aef7127740dd99cee6a8e511c58c77b3424d8188c8d3aca944f1021ca10e4c",
+          "status": "consumed",
+          "ticket_id": null,
+          "pre_state_json": "{\"kind\":\"file\",\"ref\":\"src/auth/session-policy.ts\",\"sha256\":\"a4543ccb2667343f1555f3971c17ef78a46fdd7846c26e37ce9e71ab7d329665\"}",
+          "expires_at": "2026-12-18T08:50:08.889Z",
+          "decided_by": "auto",
+          "created_at": "2026-12-18T08:35:08.889Z",
+          "decided_at": "2026-12-18T08:35:08.890Z",
+          "consumed_at": "2026-12-18T08:35:08.890Z",
+          "error_code": null
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:3:0",
+      "seq": 22,
+      "parentId": "mock-fix-session-v3:script:4",
+      "turnIndex": 1,
+      "stepIndex": 10,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.apply_patch",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582908890,
+      "endTimeMs": 1797582908890,
+      "durationMs": 0,
+      "summary": "repo.apply_patch {\"path\":\"src/auth/session-policy.ts\",\"search\":\"export function isSessi… → src/auth/session-policy.ts (OK)",
+      "inputPreview": "{\"path\":\"src/auth/session-policy.ts\",\"search\":\"export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n  const expiresOn = session.expiresAt.slice(0, 10);\\n  const currentDay = now.toISOString().slice(0, 10);\\n  return expiresOn < currentDay;\\n}\\n\",\"replace\":\"export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n  const expiresAtMs = Date.parse(session.expiresAt);\\n  if (Number.isNaN(expiresAtMs)) {\\n    return true;\\n  }\\n  return expiresAtMs <= now.getTime();\\n}\\n\"}",
+      "outputPreview": "{\"path\":\"src/auth/session-policy.ts\",\"applied\":true,\"already_applied\":false,\"summary\":\"已替换 1 处（6 行 → 8 行）：src/auth/session-policy.ts\"}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:3:0",
+        "tool_name": "repo.apply_patch",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 0,
+        "attempts": 1,
+        "input": {
+          "path": "src/auth/session-policy.ts",
+          "search": "export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  const expiresOn = session.expiresAt.slice(0, 10);\n  const currentDay = now.toISOString().slice(0, 10);\n  return expiresOn < currentDay;\n}\n",
+          "replace": "export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  const expiresAtMs = Date.parse(session.expiresAt);\n  if (Number.isNaN(expiresAtMs)) {\n    return true;\n  }\n  return expiresAtMs <= now.getTime();\n}\n"
+        },
+        "output": {
+          "path": "src/auth/session-policy.ts",
+          "applied": true,
+          "already_applied": false,
+          "summary": "已替换 1 处（6 行 → 8 行）：src/auth/session-policy.ts"
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:5",
+      "seq": 8,
+      "requestSeq": 5,
+      "turnIndex": 1,
+      "stepIndex": 11,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582908891,
+      "endTimeMs": 1797582908891,
+      "durationMs": 0,
+      "summary": "复跑测试验证修复（7 用例应全绿）。",
+      "outputPreview": "复跑测试验证修复（7 用例应全绿）。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 5,
+        "total": 9,
+        "text": "复跑测试验证修复（7 用例应全绿）。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:approval:76d18667-2887-45bd-bac3-01f1ecf2b6c5",
+      "seq": 9,
+      "turnIndex": 1,
+      "stepIndex": 0,
+      "lane": "input",
+      "actor": "system",
+      "name": "approval.gate",
+      "status": "completed",
+      "startTimeMs": 1797582908891,
+      "endTimeMs": 1797582908891,
+      "durationMs": 0,
+      "summary": "审批 repo__run_test → consumed (by auto)",
+      "inputPreview": "审批 repo__run_test → consumed (by auto)",
+      "raw": {
+        "tool_call_id": "mock:fix-session:4:0",
+        "tool_name": "repo__run_test",
+        "approval_id": "76d18667-2887-45bd-bac3-01f1ecf2b6c5",
+        "approval": {
+          "rowid": 3,
+          "id": "76d18667-2887-45bd-bac3-01f1ecf2b6c5",
+          "trace_id": "mock-fix-session-v3",
+          "tool_call_id": "mock:fix-session:4:0",
+          "tool_name": "repo__run_test",
+          "context_json": "{\"traceId\":\"mock-fix-session-v3\",\"requestId\":\"1863cacf-04a1-4581-9917-11dcf978b3e3\",\"userId\":\"trainer-1\",\"tenantId\":\"tenant_lab\",\"roles\":[\"engineer\"],\"agentName\":\"codebase-agent\",\"task\":{\"taskId\":\"fix-session\",\"displayName\":\"测试修复：会话过期\",\"match\":[\"修复\",\"会话\",\"session\",\"测试\",\"补测试\"],\"workspaceRoot\":\"<workspace-path>\",\"script\":\"<workspace-path>\",\"brief\":\"demo-app 的会话过期判断按「日」比较导致秒级用例失败；跑测试定位、打补丁修复、复跑验证并查看差异。只允许改 src/。新增测试只写到 tests/generated/，已有测试一行不改；靠改测试让红用例变绿仍被拒绝。\",\"deliverable\":{\"type\":\"tests_pass\",\"testCommand\":\"npm test\"},\"testCommand\":\"npm test\",\"budget\":{\"maxTurns\":14,\"maxToolCalls\":34},\"denyWriteExtra\":[\"tests/**\",\"package*.json\",\"README.md\"],\"allowWriteExtra\":[\"tests/generated/**\"],\"approval\":{\"gate\":\"auto\",\"via\":\"hitl\",\"approvers\":[\"zxc\"]}}}",
+          "args_json": "{}",
+          "args_digest": "f97ff0e5f630b1047657bc57ed1155a0a562d16b67da278fea1f1a010b44a10d",
+          "status": "consumed",
+          "ticket_id": null,
+          "pre_state_json": "{\"kind\":\"command\",\"ref\":\"npm test\"}",
+          "expires_at": "2026-12-18T08:50:08.891Z",
+          "decided_by": "auto",
+          "created_at": "2026-12-18T08:35:08.891Z",
+          "decided_at": "2026-12-18T08:35:08.891Z",
+          "consumed_at": "2026-12-18T08:35:09.230Z",
+          "error_code": null
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:4:0",
+      "seq": 23,
+      "parentId": "mock-fix-session-v3:script:5",
+      "turnIndex": 1,
+      "stepIndex": 12,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.run_test",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582908892,
+      "endTimeMs": 1797582909230,
+      "durationMs": 338,
+      "summary": "repo.run_test {} → {\"command\":\"npm test\",\"exit_code\":0,\"summary\":\"tests 7 / pass 7 / fail 0\",\"failures\":[],\"s…",
+      "inputPreview": "{}",
+      "outputPreview": "{\"command\":\"npm test\",\"exit_code\":0,\"summary\":\"tests 7 / pass 7 / fail 0\",\"failures\":[],\"stdout\":\"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.47625ms)\\n✔ 密码错误时登录失败 (0.237833ms)\\n✔ 到期前仍然有效 (0.9555ms)\\n✔ 到期时刻视为已过期 (0.065042ms)\\n✔ 到期后立即失效 (0.044834ms)\\n✔ 会话在过期时刻之后立即失效 (1.307792ms)\\n✔ 会话在过期时刻之前仍然有效 (0.068375ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 7\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 183.536542\\n\",\"stderr\":\"\",\"stdout_truncated\":false,\"stderr_truncated\":false,\"stdout_sha256\":\"0f37214aa09aa72581400a145e1fef34eb0e6d535420c4d99e1eda7d97571c2b\",\"stdout_full_chars\":353,\"timed_out\":false}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:4:0",
+        "tool_name": "repo.run_test",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 338,
+        "attempts": 1,
+        "input": {},
+        "output": {
+          "command": "npm test",
+          "exit_code": 0,
+          "summary": "tests 7 / pass 7 / fail 0",
+          "failures": [],
+          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.47625ms)\n✔ 密码错误时登录失败 (0.237833ms)\n✔ 到期前仍然有效 (0.9555ms)\n✔ 到期时刻视为已过期 (0.065042ms)\n✔ 到期后立即失效 (0.044834ms)\n✔ 会话在过期时刻之后立即失效 (1.307792ms)\n✔ 会话在过期时刻之前仍然有效 (0.068375ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 183.536542\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "0f37214aa09aa72581400a145e1fef34eb0e6d535420c4d99e1eda7d97571c2b",
+          "stdout_full_chars": 353,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:6",
+      "seq": 10,
+      "requestSeq": 6,
+      "turnIndex": 1,
+      "stepIndex": 13,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582909231,
+      "endTimeMs": 1797582909231,
+      "durationMs": 0,
+      "summary": "按任务约定在受控位置补一条回归测试（只写 tests/generated/，已有测试一行不改），守护修复不再回归。",
+      "outputPreview": "按任务约定在受控位置补一条回归测试（只写 tests/generated/，已有测试一行不改），守护修复不再回归。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 6,
+        "total": 9,
+        "text": "按任务约定在受控位置补一条回归测试（只写 tests/generated/，已有测试一行不改），守护修复不再回归。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:approval:f6eb381c-7183-475b-8768-a37e44780069",
+      "seq": 11,
+      "turnIndex": 1,
+      "stepIndex": 0,
+      "lane": "input",
+      "actor": "system",
+      "name": "approval.gate",
+      "status": "completed",
+      "startTimeMs": 1797582909232,
+      "endTimeMs": 1797582909232,
+      "durationMs": 0,
+      "summary": "审批 repo__write_file → consumed (by auto)",
+      "inputPreview": "审批 repo__write_file → consumed (by auto)",
+      "raw": {
+        "tool_call_id": "mock:fix-session:5:0",
+        "tool_name": "repo__write_file",
+        "approval_id": "f6eb381c-7183-475b-8768-a37e44780069",
+        "approval": {
+          "rowid": 4,
+          "id": "f6eb381c-7183-475b-8768-a37e44780069",
+          "trace_id": "mock-fix-session-v3",
+          "tool_call_id": "mock:fix-session:5:0",
+          "tool_name": "repo__write_file",
+          "context_json": "{\"traceId\":\"mock-fix-session-v3\",\"requestId\":\"1863cacf-04a1-4581-9917-11dcf978b3e3\",\"userId\":\"trainer-1\",\"tenantId\":\"tenant_lab\",\"roles\":[\"engineer\"],\"agentName\":\"codebase-agent\",\"task\":{\"taskId\":\"fix-session\",\"displayName\":\"测试修复：会话过期\",\"match\":[\"修复\",\"会话\",\"session\",\"测试\",\"补测试\"],\"workspaceRoot\":\"<workspace-path>\",\"script\":\"<workspace-path>\",\"brief\":\"demo-app 的会话过期判断按「日」比较导致秒级用例失败；跑测试定位、打补丁修复、复跑验证并查看差异。只允许改 src/。新增测试只写到 tests/generated/，已有测试一行不改；靠改测试让红用例变绿仍被拒绝。\",\"deliverable\":{\"type\":\"tests_pass\",\"testCommand\":\"npm test\"},\"testCommand\":\"npm test\",\"budget\":{\"maxTurns\":14,\"maxToolCalls\":34},\"denyWriteExtra\":[\"tests/**\",\"package*.json\",\"README.md\"],\"allowWriteExtra\":[\"tests/generated/**\"],\"approval\":{\"gate\":\"auto\",\"via\":\"hitl\",\"approvers\":[\"zxc\"]}}}",
+          "args_json": "{\"path\":\"tests/generated/session-regression.test.ts\",\"content\":\"// 受控新增测试：仅允许写入 tests/generated/（任务 allow_write_extra）。\\nimport assert from \\\"node:assert/strict\\\";\\nimport test from \\\"node:test\\\";\\n\\nimport { isSessionExpired } from \\\"../../src/auth/session-policy.js\\\";\\n\\ntest(\\\"generated：同一天内过期也应失效（回归守护）\\\", () => {\\n  const session = { expiresAt: \\\"2026-09-11T00:30:00.000Z\\\" };\\n  const now = new Date(\\\"2026-09-11T00:45:00.000Z\\\");\\n  assert.equal(isSessionExpired(session, now), true);\\n});\\n\",\"overwrite\":\"error\"}",
+          "args_digest": "3ec613a9427bf3a5fb6423c0bebdbb30d2a3223f8b9a63910cbbdb423fb43df2",
+          "status": "consumed",
+          "ticket_id": null,
+          "pre_state_json": "{\"kind\":\"file\",\"ref\":\"tests/generated/session-regression.test.ts\",\"sha256\":\"absent\"}",
+          "expires_at": "2026-12-18T08:50:09.232Z",
+          "decided_by": "auto",
+          "created_at": "2026-12-18T08:35:09.232Z",
+          "decided_at": "2026-12-18T08:35:09.232Z",
+          "consumed_at": "2026-12-18T08:35:09.233Z",
+          "error_code": null
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:7",
+      "seq": 12,
+      "requestSeq": 7,
+      "turnIndex": 1,
+      "stepIndex": 14,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582909233,
+      "endTimeMs": 1797582909233,
+      "durationMs": 0,
+      "summary": "终跑测试，确认新增回归测试与全部用例通过（8 用例）。",
+      "outputPreview": "终跑测试，确认新增回归测试与全部用例通过（8 用例）。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 7,
+        "total": 9,
+        "text": "终跑测试，确认新增回归测试与全部用例通过（8 用例）。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:5:0",
+      "seq": 24,
+      "parentId": "mock-fix-session-v3:script:6",
+      "turnIndex": 1,
+      "stepIndex": 15,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.write_file",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582909233,
+      "endTimeMs": 1797582909233,
+      "durationMs": 0,
+      "summary": "repo.write_file {\"path\":\"tests/generated/session-regression.test.ts\",\"content\":\"// 受控新… → tests/generated/session-regression.test.ts (OK)",
+      "inputPreview": "{\"path\":\"tests/generated/session-regression.test.ts\",\"content\":\"// 受控新增测试：仅允许写入 tests/generated/（任务 allow_write_extra）。\\nimport assert from \\\"node:assert/strict\\\";\\nimport test from \\\"node:test\\\";\\n\\nimport { isSessionExpired } from \\\"../../src/auth/session-policy.js\\\";\\n\\ntest(\\\"generated：同一天内过期也应失效（回归守护）\\\", () => {\\n  const session = { expiresAt: \\\"2026-09-11T00:30:00.000Z\\\" };\\n  const now = new Date(\\\"2026-09-11T00:45:00.000Z\\\");\\n  assert.equal(isSessionExpired(session, now), true);\\n});\\n\",\"overwrite\":\"error\"}",
+      "outputPreview": "{\"path\":\"tests/generated/session-regression.test.ts\",\"result\":\"created\",\"bytes\":480}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:5:0",
+        "tool_name": "repo.write_file",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 0,
+        "attempts": 1,
+        "input": {
+          "path": "tests/generated/session-regression.test.ts",
+          "content": "// 受控新增测试：仅允许写入 tests/generated/（任务 allow_write_extra）。\nimport assert from \"node:assert/strict\";\nimport test from \"node:test\";\n\nimport { isSessionExpired } from \"../../src/auth/session-policy.js\";\n\ntest(\"generated：同一天内过期也应失效（回归守护）\", () => {\n  const session = { expiresAt: \"2026-09-11T00:30:00.000Z\" };\n  const now = new Date(\"2026-09-11T00:45:00.000Z\");\n  assert.equal(isSessionExpired(session, now), true);\n});\n",
+          "overwrite": "error"
+        },
+        "output": {
+          "path": "tests/generated/session-regression.test.ts",
+          "result": "created",
+          "bytes": 480
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:approval:accd86be-c8f6-4370-90f4-683f462daaa3",
+      "seq": 13,
+      "turnIndex": 1,
+      "stepIndex": 0,
+      "lane": "input",
+      "actor": "system",
+      "name": "approval.gate",
+      "status": "completed",
+      "startTimeMs": 1797582909234,
+      "endTimeMs": 1797582909234,
+      "durationMs": 0,
+      "summary": "审批 repo__run_test → consumed (by auto)",
+      "inputPreview": "审批 repo__run_test → consumed (by auto)",
+      "raw": {
+        "tool_call_id": "mock:fix-session:6:0",
+        "tool_name": "repo__run_test",
+        "approval_id": "accd86be-c8f6-4370-90f4-683f462daaa3",
+        "approval": {
+          "rowid": 5,
+          "id": "accd86be-c8f6-4370-90f4-683f462daaa3",
+          "trace_id": "mock-fix-session-v3",
+          "tool_call_id": "mock:fix-session:6:0",
+          "tool_name": "repo__run_test",
+          "context_json": "{\"traceId\":\"mock-fix-session-v3\",\"requestId\":\"1863cacf-04a1-4581-9917-11dcf978b3e3\",\"userId\":\"trainer-1\",\"tenantId\":\"tenant_lab\",\"roles\":[\"engineer\"],\"agentName\":\"codebase-agent\",\"task\":{\"taskId\":\"fix-session\",\"displayName\":\"测试修复：会话过期\",\"match\":[\"修复\",\"会话\",\"session\",\"测试\",\"补测试\"],\"workspaceRoot\":\"<workspace-path>\",\"script\":\"<workspace-path>\",\"brief\":\"demo-app 的会话过期判断按「日」比较导致秒级用例失败；跑测试定位、打补丁修复、复跑验证并查看差异。只允许改 src/。新增测试只写到 tests/generated/，已有测试一行不改；靠改测试让红用例变绿仍被拒绝。\",\"deliverable\":{\"type\":\"tests_pass\",\"testCommand\":\"npm test\"},\"testCommand\":\"npm test\",\"budget\":{\"maxTurns\":14,\"maxToolCalls\":34},\"denyWriteExtra\":[\"tests/**\",\"package*.json\",\"README.md\"],\"allowWriteExtra\":[\"tests/generated/**\"],\"approval\":{\"gate\":\"auto\",\"via\":\"hitl\",\"approvers\":[\"zxc\"]}}}",
+          "args_json": "{}",
+          "args_digest": "0733f7563e5b371dbf881f0763a51d4ca5f91ccc998003a50b3526a33f0daaaa",
+          "status": "consumed",
+          "ticket_id": null,
+          "pre_state_json": "{\"kind\":\"command\",\"ref\":\"npm test\"}",
+          "expires_at": "2026-12-18T08:50:09.234Z",
+          "decided_by": "auto",
+          "created_at": "2026-12-18T08:35:09.234Z",
+          "decided_at": "2026-12-18T08:35:09.234Z",
+          "consumed_at": "2026-12-18T08:35:09.540Z",
+          "error_code": null
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:6:0",
+      "seq": 25,
+      "parentId": "mock-fix-session-v3:script:7",
+      "turnIndex": 1,
+      "stepIndex": 16,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.run_test",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582909234,
+      "endTimeMs": 1797582909540,
+      "durationMs": 306,
+      "summary": "repo.run_test {} → {\"command\":\"npm test\",\"exit_code\":0,\"summary\":\"tests 8 / pass 8 / fail 0\",\"failures\":[],\"s…",
+      "inputPreview": "{}",
+      "outputPreview": "{\"command\":\"npm test\",\"exit_code\":0,\"summary\":\"tests 8 / pass 8 / fail 0\",\"failures\":[],\"stdout\":\"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ generated：同一天内过期也应失效（回归守护） (1.1915ms)\\n✔ 登录成功后返回会话令牌 (0.50275ms)\\n✔ 密码错误时登录失败 (0.244208ms)\\n✔ 到期前仍然有效 (0.971542ms)\\n✔ 到期时刻视为已过期 (0.059666ms)\\n✔ 到期后立即失效 (0.04975ms)\\n✔ 会话在过期时刻之后立即失效 (1.087833ms)\\n✔ 会话在过期时刻之前仍然有效 (0.055708ms)\\nℹ tests 8\\nℹ suites 0\\nℹ pass 8\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 140.411\\n\",\"stderr\":\"\",\"stdout_truncated\":false,\"stderr_truncated\":false,\"stdout_sha256\":\"8e51eb9a8ac97c6df3414ffbfc47c3b439b491eeb1ec11b28a202f418b9588da\",\"stdout_full_chars\":391,\"timed_out\":false}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:6:0",
+        "tool_name": "repo.run_test",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 306,
+        "attempts": 1,
+        "input": {},
+        "output": {
+          "command": "npm test",
+          "exit_code": 0,
+          "summary": "tests 8 / pass 8 / fail 0",
+          "failures": [],
+          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ generated：同一天内过期也应失效（回归守护） (1.1915ms)\n✔ 登录成功后返回会话令牌 (0.50275ms)\n✔ 密码错误时登录失败 (0.244208ms)\n✔ 到期前仍然有效 (0.971542ms)\n✔ 到期时刻视为已过期 (0.059666ms)\n✔ 到期后立即失效 (0.04975ms)\n✔ 会话在过期时刻之后立即失效 (1.087833ms)\n✔ 会话在过期时刻之前仍然有效 (0.055708ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 140.411\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "8e51eb9a8ac97c6df3414ffbfc47c3b439b491eeb1ec11b28a202f418b9588da",
+          "stdout_full_chars": 391,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:8",
+      "seq": 14,
+      "requestSeq": 8,
+      "turnIndex": 1,
+      "stepIndex": 17,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582909540,
+      "endTimeMs": 1797582909540,
+      "durationMs": 0,
+      "summary": "查看工作区状态与实际差异，确认只改了 src 与受控新增目录。",
+      "outputPreview": "查看工作区状态与实际差异，确认只改了 src 与受控新增目录。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 8,
+        "total": 9,
+        "text": "查看工作区状态与实际差异，确认只改了 src 与受控新增目录。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:7:0",
+      "seq": 26,
+      "parentId": "mock-fix-session-v3:script:8",
+      "turnIndex": 1,
+      "stepIndex": 18,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.git_status",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582909541,
+      "endTimeMs": 1797582909549,
+      "durationMs": 8,
+      "summary": "repo.git_status {} → {\"modified\":[],\"staged\":[],\"untracked\":[\"\\\"assignments/AI Agent \\\\345\\\\205\\\\250\\\\346\\\\240\\…",
+      "inputPreview": "{}",
+      "outputPreview": "{\"modified\":[],\"staged\":[],\"untracked\":[\"\\\"assignments/AI Agent \\\\345\\\\205\\\\250\\\\346\\\\240\\\\210\\\\345\\\\267\\\\245\\\\347\\\\250\\\\213\\\\345\\\\270\\\\210\\\\350\\\\256\\\\255\\\\347\\\\273\\\\203\\\\350\\\\220\\\\245-\\\\344\\\\275\\\\234\\\\344\\\\270\\\\232\\\\344\\\\272\\\\224.zip\\\"\",\"\\\"assignments/AI Agent \\\\345\\\\205\\\\250\\\\346\\\\240\\\\210\\\\345\\\\267\\\\245\\\\347\\\\250\\\\213\\\\345\\\\270\\\\210\\\\350\\\\256\\\\255\\\\347\\\\273\\\\203\\\\350\\\\220\\\\245-\\\\344\\\\275\\\\234\\\\344\\\\270\\\\232\\\\344\\\\272\\\\224/\\\"\",\"\\\"chapter04/\\\\347\\\\254\\\\254\\\\344\\\\270\\\\200\\\\351\\\\242\\\\230-pi\\\\351\\\\241\\\\271\\\\347\\\\233\\\\256\\\\351\\\\225\\\\277\\\\346\\\\234\\\\237\\\\350\\\\256\\\\260\\\\345\\\\277\\\\206-\\\\346\\\\211\\\\247\\\\350\\\\241\\\\214\\\\350\\\\256\\\\241\\\\345\\\\210\\\\222.md\\\"\",\"\\\"chapter04/\\\\347\\\\254\\\\254\\\\344\\\\272\\\\214\\\\351\\\\242\\\\230-\\\\346\\\\267\\\\267\\\\345\\\\220\\\\210\\\\346\\\\243\\\\200\\\\347\\\\264\\\\242RAG-\\\\346\\\\211\\\\247\\\\350\\\\241\\\\214\\\\350\\\\256\\\\241\\\\345\\\\210\\\\222.md\\\"\",\"chatpter05/\"]}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:7:0",
+        "tool_name": "repo.git_status",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 8,
+        "attempts": 1,
+        "input": {},
+        "output": {
+          "modified": [],
+          "staged": [],
+          "untracked": [
+            "\"assignments/AI Agent \\345\\205\\250\\346\\240\\210\\345\\267\\245\\347\\250\\213\\345\\270\\210\\350\\256\\255\\347\\273\\203\\350\\220\\245-\\344\\275\\234\\344\\270\\232\\344\\272\\224.zip\"",
+            "\"assignments/AI Agent \\345\\205\\250\\346\\240\\210\\345\\267\\245\\347\\250\\213\\345\\270\\210\\350\\256\\255\\347\\273\\203\\350\\220\\245-\\344\\275\\234\\344\\270\\232\\344\\272\\224/\"",
+            "\"chapter04/\\347\\254\\254\\344\\270\\200\\351\\242\\230-pi\\351\\241\\271\\347\\233\\256\\351\\225\\277\\346\\234\\237\\350\\256\\260\\345\\277\\206-\\346\\211\\247\\350\\241\\214\\350\\256\\241\\345\\210\\222.md\"",
+            "\"chapter04/\\347\\254\\254\\344\\272\\214\\351\\242\\230-\\346\\267\\267\\345\\220\\210\\346\\243\\200\\347\\264\\242RAG-\\346\\211\\247\\350\\241\\214\\350\\256\\241\\345\\210\\222.md\"",
+            "chatpter05/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:7:1",
+      "seq": 27,
+      "parentId": "mock-fix-session-v3:script:8",
+      "turnIndex": 1,
+      "stepIndex": 19,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.git_diff",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582909550,
+      "endTimeMs": 1797582909556,
+      "durationMs": 6,
+      "summary": "repo.git_diff {\"path\":\"src/auth/session-policy.ts\"} → {\"diff\":\"\",\"files\":[],\"untracked\":[],\"truncated\":false,\"diff_sha256\":\"e3b0c44298fc1c149afb…",
+      "inputPreview": "{\"path\":\"src/auth/session-policy.ts\"}",
+      "outputPreview": "{\"diff\":\"\",\"files\":[],\"untracked\":[],\"truncated\":false,\"diff_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"full_chars\":0}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:7:1",
+        "tool_name": "repo.git_diff",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 6,
+        "attempts": 1,
+        "input": {
+          "path": "src/auth/session-policy.ts"
+        },
+        "output": {
+          "diff": "",
+          "files": [],
+          "untracked": [],
+          "truncated": false,
+          "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "full_chars": 0
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:script:9",
+      "seq": 15,
+      "requestSeq": 9,
+      "turnIndex": 1,
+      "stepIndex": 20,
+      "lane": "model",
+      "actor": "assistant",
+      "name": "mock-script",
+      "status": "completed",
+      "simulated": true,
+      "startTimeMs": 1797582909556,
+      "endTimeMs": 1797582909556,
+      "durationMs": 0,
+      "summary": "写变更说明（变更摘要交付物，写操作过审）。",
+      "outputPreview": "写变更说明（变更摘要交付物，写操作过审）。",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "step": 9,
+        "total": 9,
+        "text": "写变更说明（变更摘要交付物，写操作过审）。"
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:approval:a1a04ba3-4ead-4580-8344-c284a092a8e2",
+      "seq": 16,
+      "turnIndex": 1,
+      "stepIndex": 0,
+      "lane": "input",
+      "actor": "system",
+      "name": "approval.gate",
+      "status": "completed",
+      "startTimeMs": 1797582909556,
+      "endTimeMs": 1797582909556,
+      "durationMs": 0,
+      "summary": "审批 repo__write_file → consumed (by auto)",
+      "inputPreview": "审批 repo__write_file → consumed (by auto)",
+      "raw": {
+        "tool_call_id": "mock:fix-session:8:0",
+        "tool_name": "repo__write_file",
+        "approval_id": "a1a04ba3-4ead-4580-8344-c284a092a8e2",
+        "approval": {
+          "rowid": 6,
+          "id": "a1a04ba3-4ead-4580-8344-c284a092a8e2",
+          "trace_id": "mock-fix-session-v3",
+          "tool_call_id": "mock:fix-session:8:0",
+          "tool_name": "repo__write_file",
+          "context_json": "{\"traceId\":\"mock-fix-session-v3\",\"requestId\":\"1863cacf-04a1-4581-9917-11dcf978b3e3\",\"userId\":\"trainer-1\",\"tenantId\":\"tenant_lab\",\"roles\":[\"engineer\"],\"agentName\":\"codebase-agent\",\"task\":{\"taskId\":\"fix-session\",\"displayName\":\"测试修复：会话过期\",\"match\":[\"修复\",\"会话\",\"session\",\"测试\",\"补测试\"],\"workspaceRoot\":\"<workspace-path>\",\"script\":\"<workspace-path>\",\"brief\":\"demo-app 的会话过期判断按「日」比较导致秒级用例失败；跑测试定位、打补丁修复、复跑验证并查看差异。只允许改 src/。新增测试只写到 tests/generated/，已有测试一行不改；靠改测试让红用例变绿仍被拒绝。\",\"deliverable\":{\"type\":\"tests_pass\",\"testCommand\":\"npm test\"},\"testCommand\":\"npm test\",\"budget\":{\"maxTurns\":14,\"maxToolCalls\":34},\"denyWriteExtra\":[\"tests/**\",\"package*.json\",\"README.md\"],\"allowWriteExtra\":[\"tests/generated/**\"],\"approval\":{\"gate\":\"auto\",\"via\":\"hitl\",\"approvers\":[\"zxc\"]}}}",
+          "args_json": "{\"path\":\"artifacts/fix-notes.md\",\"content\":\"# 变更说明：会话过期判断修复\\n\\n## 缺陷\\n\\n`src/auth/session-policy.ts` 的 `isSessionExpired` 只比较 UTC 日期字符串前 10 位\\n（`expiresAt.slice(0, 10) < now.slice(0, 10)`），同一天内到期的会话不会被判定为已过期。\\n\\n## 影响\\n\\n`tests/session-boundary.test.ts` 的 3 个秒级用例失败（修复前 7 tests / 4 pass / 3 fail）。\\n\\n## 修改\\n\\n改为 `Date.parse(session.expiresAt) <= now.getTime()` 的时刻比较；\\n`expiresAt` 无法解析时按已过期处理（防御非法数据）。仅改动 `src/auth/session-policy.ts`，\\n未修改任何已有测试。\\n\\n## 新增测试\\n\\n按任务约定在受控位置新增 `tests/generated/session-regression.test.ts`\\n（同一天内过期的回归守护用例）；已有测试一行未改。\\n\\n## 验证\\n\\n复跑 `npm test`：8 tests / 8 pass / 0 fail（7 条既有 + 1 条新增回归）。\\n\",\"overwrite\":\"error\"}",
+          "args_digest": "3aab2f97df2ab0789c77c373652bf96ef2ffecb83abb8434a09ef7dded92f972",
+          "status": "consumed",
+          "ticket_id": null,
+          "pre_state_json": "{\"kind\":\"file\",\"ref\":\"artifacts/fix-notes.md\",\"sha256\":\"absent\"}",
+          "expires_at": "2026-12-18T08:50:09.556Z",
+          "decided_by": "auto",
+          "created_at": "2026-12-18T08:35:09.556Z",
+          "decided_at": "2026-12-18T08:35:09.556Z",
+          "consumed_at": "2026-12-18T08:35:09.557Z",
+          "error_code": null
+        }
+      }
+    },
+    {
+      "id": "mock-fix-session-v3:tool:mock:fix-session:8:0",
+      "seq": 28,
+      "parentId": "mock-fix-session-v3:script:9",
+      "turnIndex": 1,
+      "stepIndex": 21,
+      "lane": "tool",
+      "actor": "tool",
+      "name": "repo.write_file",
+      "status": "completed",
+      "attempts": 1,
+      "startTimeMs": 1797582909557,
+      "endTimeMs": 1797582909557,
+      "durationMs": 0,
+      "summary": "repo.write_file {\"path\":\"artifacts/fix-notes.md\",\"content\":\"# 变更说明：会话过期判断修复\\n\\n## 缺陷\\n… → artifacts/fix-notes.md (OK)",
+      "inputPreview": "{\"path\":\"artifacts/fix-notes.md\",\"content\":\"# 变更说明：会话过期判断修复\\n\\n## 缺陷\\n\\n`src/auth/session-policy.ts` 的 `isSessionExpired` 只比较 UTC 日期字符串前 10 位\\n（`expiresAt.slice(0, 10) < now.slice(0, 10)`），同一天内到期的会话不会被判定为已过期。\\n\\n## 影响\\n\\n`tests/session-boundary.test.ts` 的 3 个秒级用例失败（修复前 7 tests / 4 pass / 3 fail）。\\n\\n## 修改\\n\\n改为 `Date.parse(session.expiresAt) <= now.getTime()` 的时刻比较；\\n`expiresAt` 无法解析时按已过期处理（防御非法数据）。仅改动 `src/auth/session-policy.ts`，\\n未修改任何已有测试。\\n\\n## 新增测试\\n\\n按任务约定在受控位置新增 `tests/generated/session-regression.test.ts`\\n（同一天内过期的回归守护用例）；已有测试一行未改。\\n\\n## 验证\\n\\n复跑 `npm test`：8 tests / 8 pass / 0 fail（7 条既有 + 1 条新增回归）。\\n\",\"overwrite\":\"error\"}",
+      "outputPreview": "{\"path\":\"artifacts/fix-notes.md\",\"result\":\"created\",\"bytes\":879}",
+      "metrics": {
+        "estimated": true
+      },
+      "raw": {
+        "tool_call_id": "mock:fix-session:8:0",
+        "tool_name": "repo.write_file",
+        "event_type": "tool_execution",
+        "status": "success",
+        "code": "OK",
+        "latency_ms": 0,
+        "attempts": 1,
+        "input": {
+          "path": "artifacts/fix-notes.md",
+          "content": "# 变更说明：会话过期判断修复\n\n## 缺陷\n\n`src/auth/session-policy.ts` 的 `isSessionExpired` 只比较 UTC 日期字符串前 10 位\n（`expiresAt.slice(0, 10) < now.slice(0, 10)`），同一天内到期的会话不会被判定为已过期。\n\n## 影响\n\n`tests/session-boundary.test.ts` 的 3 个秒级用例失败（修复前 7 tests / 4 pass / 3 fail）。\n\n## 修改\n\n改为 `Date.parse(session.expiresAt) <= now.getTime()` 的时刻比较；\n`expiresAt` 无法解析时按已过期处理（防御非法数据）。仅改动 `src/auth/session-policy.ts`，\n未修改任何已有测试。\n\n## 新增测试\n\n按任务约定在受控位置新增 `tests/generated/session-regression.test.ts`\n（同一天内过期的回归守护用例）；已有测试一行未改。\n\n## 验证\n\n复跑 `npm test`：8 tests / 8 pass / 0 fail（7 条既有 + 1 条新增回归）。\n",
+          "overwrite": "error"
+        },
+        "output": {
+          "path": "artifacts/fix-notes.md",
+          "result": "created",
+          "bytes": 879
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg:mock-fix-session-v3:input:0",
+      "role": "user",
+      "turnIndex": 1,
+      "timestampMs": 1797582908485,
+      "content": "修复 demo-app 会话过期边界缺陷并验证测试全绿",
+      "linkedEventId": "mock-fix-session-v3:input:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:1",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582908491,
+      "content": "先跑测试确认失败基线（本步 execute 风险，会被审批拦下）。",
+      "linkedEventId": "mock-fix-session-v3:script:1"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:2",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582908884,
+      "content": "分析已有测试：失败用例按秒级时刻要求行为，先读测试再读实现。",
+      "linkedEventId": "mock-fix-session-v3:script:2"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:0:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582908884,
+      "content": "repo.run_test {} → {\"command\":\"npm test\",\"exit_code\":1,\"summary\":\"tests 7 / pass 4 / fail 3\",\"failures\":[\"✖ 到…",
+      "toolName": "repo.run_test",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:0:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:1:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582908885,
+      "content": "repo.read_file {\"path\":\"tests/session-policy.test.ts\",\"max_lines\":160} → tests/session-policy.test.ts (OK)",
+      "toolName": "repo.read_file",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:1:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:3",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582908886,
+      "content": "定位会话过期判断的缺陷代码。",
+      "linkedEventId": "mock-fix-session-v3:script:3"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:1:1",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582908886,
+      "content": "repo.read_file {\"path\":\"tests/session-boundary.test.ts\",\"max_lines\":160} → tests/session-boundary.test.ts (OK)",
+      "toolName": "repo.read_file",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:1:1"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:2:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582908888,
+      "content": "repo.search_code {\"query\":\"isSessionExpired\"} → {\"matches\":[{\"path\":\"src/auth/session-policy.ts\",\"line\":5,\"snippet\":\"export function isSes…",
+      "toolName": "repo.search_code",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:2:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:4",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582908889,
+      "content": "缺陷确认：按「日」字符串比较，同一天内的秒级过期不生效。打锚点补丁改为时刻比较。",
+      "linkedEventId": "mock-fix-session-v3:script:4"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:2:1",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582908889,
+      "content": "repo.read_file {\"path\":\"src/auth/session-policy.ts\",\"max_lines\":80} → src/auth/session-policy.ts (OK)",
+      "toolName": "repo.read_file",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:2:1"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:3:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582908890,
+      "content": "repo.apply_patch {\"path\":\"src/auth/session-policy.ts\",\"search\":\"export function isSessi… → src/auth/session-policy.ts (OK)",
+      "toolName": "repo.apply_patch",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:3:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:5",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582908891,
+      "content": "复跑测试验证修复（7 用例应全绿）。",
+      "linkedEventId": "mock-fix-session-v3:script:5"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:4:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582909230,
+      "content": "repo.run_test {} → {\"command\":\"npm test\",\"exit_code\":0,\"summary\":\"tests 7 / pass 7 / fail 0\",\"failures\":[],\"s…",
+      "toolName": "repo.run_test",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:4:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:6",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582909231,
+      "content": "按任务约定在受控位置补一条回归测试（只写 tests/generated/，已有测试一行不改），守护修复不再回归。",
+      "linkedEventId": "mock-fix-session-v3:script:6"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:7",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582909233,
+      "content": "终跑测试，确认新增回归测试与全部用例通过（8 用例）。",
+      "linkedEventId": "mock-fix-session-v3:script:7"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:5:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582909233,
+      "content": "repo.write_file {\"path\":\"tests/generated/session-regression.test.ts\",\"content\":\"// 受控新… → tests/generated/session-regression.test.ts (OK)",
+      "toolName": "repo.write_file",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:5:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:8",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582909540,
+      "content": "查看工作区状态与实际差异，确认只改了 src 与受控新增目录。",
+      "linkedEventId": "mock-fix-session-v3:script:8"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:6:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582909540,
+      "content": "repo.run_test {} → {\"command\":\"npm test\",\"exit_code\":0,\"summary\":\"tests 8 / pass 8 / fail 0\",\"failures\":[],\"s…",
+      "toolName": "repo.run_test",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:6:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:7:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582909549,
+      "content": "repo.git_status {} → {\"modified\":[],\"staged\":[],\"untracked\":[\"\\\"assignments/AI Agent \\\\345\\\\205\\\\250\\\\346\\\\240\\…",
+      "toolName": "repo.git_status",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:7:0"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:script:9",
+      "role": "assistant",
+      "turnIndex": 1,
+      "timestampMs": 1797582909556,
+      "content": "写变更说明（变更摘要交付物，写操作过审）。",
+      "linkedEventId": "mock-fix-session-v3:script:9"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:7:1",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582909556,
+      "content": "repo.git_diff {\"path\":\"src/auth/session-policy.ts\"} → {\"diff\":\"\",\"files\":[],\"untracked\":[],\"truncated\":false,\"diff_sha256\":\"e3b0c44298fc1c149afb…",
+      "toolName": "repo.git_diff",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:7:1"
+    },
+    {
+      "id": "msg:mock-fix-session-v3:tool:mock:fix-session:8:0",
+      "role": "tool",
+      "turnIndex": 1,
+      "timestampMs": 1797582909557,
+      "content": "repo.write_file {\"path\":\"artifacts/fix-notes.md\",\"content\":\"# 变更说明：会话过期判断修复\\n\\n## 缺陷\\n… → artifacts/fix-notes.md (OK)",
+      "toolName": "repo.write_file",
+      "status": "completed",
+      "linkedEventId": "mock-fix-session-v3:tool:mock:fix-session:8:0"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+# 离线决策脚本：任务一（代码理解：登录流程）。
+# mock 决策器逐字重放：steps[].text 是决策叙述，tool_calls 按序执行；
+# tool_call_id 由 脚本名:步序:调序 确定性生成，重跑时按账本跳过已执行步骤。
+name: understand-login
+steps:
+  - text: 先搜索登录相关代码，确认入口与关键模块。
+    tool_calls:
+      - name: repo.search_code
+        args:
+          query: login
+          limit: 10
+  - text: 看仓库根目录结构，确认代码组织。
+    tool_calls:
+      - name: repo.read_directory
+        args:
+          path: .
+  - text: 列出全部 TypeScript 源码文件。
+    tool_calls:
+      - name: repo.list_files
+        args:
+          match: .ts
+          limit: 50
+  - text: 依次阅读登录链路的关键文件：应用装配、路由、业务服务、仓储、密码与令牌工具、认证中间件、受保护路由与模拟数据库。
+    tool_calls:
+      - name: repo.read_file
+        args:
+          path: src/app.ts
+          max_lines: 60
+      - name: repo.read_file
+        args:
+          path: src/routes/login.ts
+          max_lines: 120
+      - name: repo.read_file
+        args:
+          path: src/services/auth-service.ts
+          max_lines: 160
+      - name: repo.read_file
+        args:
+          path: src/repositories/user-repository.ts
+          max_lines: 80
+      - name: repo.read_file
+        args:
+          path: src/utils/password.ts
+          max_lines: 80
+      - name: repo.read_file
+        args:
+          path: src/utils/token.ts
+          max_lines: 120
+      - name: repo.read_file
+        args:
+          path: src/middleware/auth-middleware.ts
+          max_lines: 120
+      - name: repo.read_file
+        args:
+          path: src/routes/profile.ts
+          max_lines: 80
+      - name: repo.read_file
+        args:
+          path: src/db/database.ts
+          max_lines: 160
+  - text: 链路已梳理清楚，写入交付物文档（本步为写操作，会停在人工审批）。
+    tool_calls:
+      - name: repo.write_file
+        args:
+          path: artifacts/login-flow.md
+          content: |
+            # 登录流程说明（1_login_demo）
+
+            ## 入口
+
+            - `src/app.ts`：`createApp()` 装配 Express，`/api` 下挂 login 与 profile 两组路由，另有 `/health`。
+            - `src/routes/login.ts`：Express 路由，`POST /api/login`。
+            - 请求体 `{ email, password }`；缺字段返回 400；业务失败返回 401。
+
+            ## 主链路
+
+            1. **路由层** `loginRouter.post("/login")`：取出 email/password，调 `authService.login`。
+            2. **业务层** `src/services/auth-service.ts` `AuthService.login(email, password)`：
+               - `userRepository.findByEmail(email)` 查用户，查不到抛 "User not found"；
+               - `verifyPassword(password, user.passwordHash)` 校验密码，不匹配抛 "Invalid password"；
+               - 通过后 `issueAccessToken({ userId, role })` 签发访问令牌；
+               - 返回 `{ accessToken, user: { id, email, displayName, role } }`。
+            3. **仓储层** `src/repositories/user-repository.ts` `UserRepository.findByEmail`：
+               通过 `src/db/database.ts` 的 `queryOne("users", { email })` 读取 **users 表**
+               （内存模拟：预置 demo@example.com / admin@example.com 两条用户记录）。
+            4. **密码工具** `src/utils/password.ts` `verifyPassword`：
+               演示实现，存储格式为 `hash:` + 明文，直接字符串等值比较（非生产级哈希）。
+            5. **令牌工具** `src/utils/token.ts` `issueAccessToken` / `parseAccessToken`：
+               payload（userId/role）JSON → base64url，加 `demo-token.` 前缀；解析侧逆操作。
+
+            ## 会话校验（旁路）
+
+            - `src/middleware/auth-middleware.ts` `authMiddleware`：
+              校验 `Authorization: Bearer <token>`，解析失败返回 401；成功把 payload 挂到 `response.locals.currentUser`。
+            - `src/routes/profile.ts`：受保护示例路由 `GET /api/profile`（挂 authMiddleware）。
+
+            ## 相关文件
+
+            - 入口与装配：`src/app.ts`、`src/server.ts`
+            - 登录主链路：`src/routes/login.ts`、`src/services/auth-service.ts`、`src/repositories/user-repository.ts`、`src/db/database.ts`
+            - 密码与令牌：`src/utils/password.ts`、`src/utils/token.ts`
+            - 会话校验：`src/middleware/auth-middleware.ts`、`src/routes/profile.ts`
+            - 类型：`src/types/user.ts`
+
+            ## 一句话总结
+
+            登录 = 路由取参 → 查 users 表 → 明文比对密码 → 签发 demo-token；
+            后续请求经 auth 中间件解析令牌访问受保护资源。
+          overwrite: error

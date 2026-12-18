@@ -1,0 +1,41 @@
+# 任务知识：每类任务一个条目。match 关键词命中数多者优先，平局长词优先。
+# workspace 相对本文件所在目录（config/）解析。
+
+tasks:
+  understand-login:
+    display_name: 代码理解：登录流程
+    match: [登录, 理解, 说明文档, login, 代码理解]
+    workspace: ../samples/1_login_demo
+    script: scripts/understand-login.yaml
+    brief: 阅读 1_login_demo 仓库，梳理登录链路（路由→服务→仓储→密码→令牌），只允许写一份 Markdown 文档。
+    deliverable:
+      type: file
+      path: artifacts/login-flow.md
+    budget:
+      max_turns: 16      # mock 重放 8 轮即够；decider=real 真模型探索+写文档需放宽
+      max_tool_calls: 48
+    deny_write_extra: ["**", "!artifacts/**"] # 只写一份文档：除 artifacts/ 外全拒
+    approval:
+      gate: auto
+      via: hitl
+      approvers: [zxc]
+
+  fix-session:
+    display_name: 测试修复：会话过期
+    match: [修复, 会话, session, 测试, 补测试]
+    workspace: ../samples/2_bug_fix/demo-app
+    script: scripts/fix-session.yaml
+    brief: demo-app 的会话过期判断按「日」比较导致秒级用例失败；跑测试定位、打补丁修复、复跑验证并查看差异。只允许改 src/。新增测试只写到 tests/generated/，已有测试一行不改；靠改测试让红用例变绿仍被拒绝。
+    deliverable:
+      type: tests_pass
+      test_command: npm test
+    test_command: npm test
+    budget:
+      max_turns: 14
+      max_tool_calls: 34
+    deny_write_extra: ["tests/**", "package*.json", "README.md"] # 不改样本已有测试；只改 src
+    allow_write_extra: ["tests/generated/**"] # 受控写入例外：允许在 generated/ 下新增测试
+    approval:
+      gate: auto
+      via: hitl
+      approvers: [zxc]

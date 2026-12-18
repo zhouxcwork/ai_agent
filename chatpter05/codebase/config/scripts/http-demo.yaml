@@ -1,0 +1,13 @@
+# http 模式演示脚本：一次写操作 → 建工单 → 等待 LangGraph 审批图的人审决定。
+name: http-demo
+steps:
+  - text: 写一份演示文档（http 模式：创建工单并等待人审）。
+    tool_calls:
+      - name: repo.write_file
+        args:
+          path: artifacts/http-demo.md
+          content: |
+            # http 模式审批演示
+
+            该文件由 run_test/write 经 LangGraph 审批图（interrupt → Command(resume)）
+            批准后自动执行写入。

@@ -1,0 +1,113 @@
+# 离线决策脚本：任务二（测试修复：会话过期）。
+# 第一步 run_test 即被审批门口拦下（execute 风险，gate=auto）→ 批准执行 →
+# 分析已有测试 → 定位缺陷 → apply_patch（write，再过审）→ 复跑测试（再过审）→
+# git_status / git_diff → 写变更说明（最后一次审批）。
+name: fix-session
+steps:
+  - text: 先跑测试确认失败基线（本步 execute 风险，会被审批拦下）。
+    tool_calls:
+      - name: repo.run_test
+        args: {}
+  - text: 分析已有测试：失败用例按秒级时刻要求行为，先读测试再读实现。
+    tool_calls:
+      - name: repo.read_file
+        args:
+          path: tests/session-policy.test.ts
+          max_lines: 160
+      - name: repo.read_file
+        args:
+          path: tests/session-boundary.test.ts
+          max_lines: 160
+  - text: 定位会话过期判断的缺陷代码。
+    tool_calls:
+      - name: repo.search_code
+        args:
+          query: isSessionExpired
+      - name: repo.read_file
+        args:
+          path: src/auth/session-policy.ts
+          max_lines: 80
+  - text: 缺陷确认：按「日」字符串比较，同一天内的秒级过期不生效。打锚点补丁改为时刻比较。
+    tool_calls:
+      - name: repo.apply_patch
+        args:
+          path: src/auth/session-policy.ts
+          search: |
+            export function isSessionExpired(session: ExpiringSession, now: Date): boolean {
+              const expiresOn = session.expiresAt.slice(0, 10);
+              const currentDay = now.toISOString().slice(0, 10);
+              return expiresOn < currentDay;
+            }
+          replace: |
+            export function isSessionExpired(session: ExpiringSession, now: Date): boolean {
+              const expiresAtMs = Date.parse(session.expiresAt);
+              if (Number.isNaN(expiresAtMs)) {
+                return true;
+              }
+              return expiresAtMs <= now.getTime();
+            }
+  - text: 复跑测试验证修复（7 用例应全绿）。
+    tool_calls:
+      - name: repo.run_test
+        args: {}
+  - text: 按任务约定在受控位置补一条回归测试（只写 tests/generated/，已有测试一行不改），守护修复不再回归。
+    tool_calls:
+      - name: repo.write_file
+        args:
+          path: tests/generated/session-regression.test.ts
+          content: |
+            // 受控新增测试：仅允许写入 tests/generated/（任务 allow_write_extra）。
+            import assert from "node:assert/strict";
+            import test from "node:test";
+
+            import { isSessionExpired } from "../../src/auth/session-policy.js";
+
+            test("generated：同一天内过期也应失效（回归守护）", () => {
+              const session = { expiresAt: "2026-09-11T00:30:00.000Z" };
+              const now = new Date("2026-09-11T00:45:00.000Z");
+              assert.equal(isSessionExpired(session, now), true);
+            });
+          overwrite: error
+  - text: 终跑测试，确认新增回归测试与全部用例通过（8 用例）。
+    tool_calls:
+      - name: repo.run_test
+        args: {}
+  - text: 查看工作区状态与实际差异，确认只改了 src 与受控新增目录。
+    tool_calls:
+      - name: repo.git_status
+        args: {}
+      - name: repo.git_diff
+        args:
+          path: src/auth/session-policy.ts
+  - text: 写变更说明（变更摘要交付物，写操作过审）。
+    tool_calls:
+      - name: repo.write_file
+        args:
+          path: artifacts/fix-notes.md
+          content: |
+            # 变更说明：会话过期判断修复
+
+            ## 缺陷
+
+            `src/auth/session-policy.ts` 的 `isSessionExpired` 只比较 UTC 日期字符串前 10 位
+            （`expiresAt.slice(0, 10) < now.slice(0, 10)`），同一天内到期的会话不会被判定为已过期。
+
+            ## 影响
+
+            `tests/session-boundary.test.ts` 的 3 个秒级用例失败（修复前 7 tests / 4 pass / 3 fail）。
+
+            ## 修改
+
+            改为 `Date.parse(session.expiresAt) <= now.getTime()` 的时刻比较；
+            `expiresAt` 无法解析时按已过期处理（防御非法数据）。仅改动 `src/auth/session-policy.ts`，
+            未修改任何已有测试。
+
+            ## 新增测试
+
+            按任务约定在受控位置新增 `tests/generated/session-regression.test.ts`
+            （同一天内过期的回归守护用例）；已有测试一行未改。
+
+            ## 验证
+
+            复跑 `npm test`：8 tests / 8 pass / 0 fail（7 条既有 + 1 条新增回归）。
+          overwrite: error

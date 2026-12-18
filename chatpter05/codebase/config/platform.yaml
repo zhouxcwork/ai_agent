@@ -1,0 +1,84 @@
+# project3/v2 平台配置：模型、预算、沙箱、策略、审批的公共约束。
+# 相对路径一律相对本文件所在目录解析。
+
+gateway:
+  # 默认直连 DeepSeek（openai-completions 兼容）；prompt.source=gateway 时才用网关渲染提示词。
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY
+  prompt_name: codebase-agent
+  prompt_version: v1
+
+prompt:
+  source: local          # local | gateway
+  file: prompts.yaml
+
+model:
+  provider_id: deepseek
+  # 课件教学名 deepseek-v4.1-flash；若报模型不存在，以 DeepSeek 控制台实际名称为准（如 deepseek-chat）。
+  id: deepseek-flash
+  name: DeepSeek Flash（教学配置）
+  context_window: 128000
+  max_tokens: 4096
+  input_per_million: 0.28
+  output_per_million: 0.42
+  cache_read_per_million: 0.028
+
+runtime:
+  database: ../data/platform.db
+  max_turns: 12
+  max_tool_calls: 40
+  max_repeated_call: 3
+  max_total_tokens: 200000
+  max_cost_usd: 0.5
+  max_duration_ms: 300000
+  context:
+    keep_recent_turns: 4
+    audit_max_lines: 40
+    audit_max_chars: 4000
+
+hitl:
+  mode: disabled         # disabled | http（http 需先起 hitl/service.py）
+  gate: auto             # auto=write/execute 全过审 | none | 工具名单
+  base_url: http://127.0.0.1:8790
+  api_key_env: HITL_API_KEY
+  approvers: [zxc]
+  timeout_ms: 5000
+  wait_timeout_ms: 300000
+
+policy:
+  role_permissions:
+    engineer: [repo:read, repo:write, repo:execute, memory:read, memory:write, rag:read]
+    viewer: [repo:read, rag:read]
+  agent_tool_allowlist:
+    codebase-agent: [repo.*, memory.*, rag.query]
+
+sandbox:
+  root: ../samples       # 自包含样本根（任务 workspace 会覆盖）
+  deny_read: [".env*", "**/.env*", ".git/**"]
+  deny_write: [".env*", "**/.env*", ".git/**", "node_modules/**", "dist/**"]
+  max_read_chars: 20000
+  max_output_chars: 8000
+  max_capture_bytes: 200000
+  command_timeout_ms: 60000
+  kill_grace_ms: 3000
+  secret_env_pattern: "^(DEEPSEEK|GATEWAY|HITL)_.+|.+_API_KEY$"
+
+memory:
+  enabled: true            # 长期记忆（OKF v0.2 bundle，跨 Run 持久）
+  bundle: ../memory/okf    # 相对本文件，在 sandbox.root 之外，只能经记忆工具触达
+  recall_limit: 8          # 开跑注入的概念条数上限
+  recall_chars: 1200       # 开跑注入摘要的字符上限
+  require_confirmation: true
+
+rag:
+  enabled: false           # 作业五自包含运行默认关闭外部 RAG 依赖
+  dir: ../../../rag        # chapter04/06/rag（query.py 与 storage/ 所在，在 sandbox.root 之外）
+  python: ../../../../../../.venv/bin/python  # ai_agents 根 uv venv（相对 config/ 共 6 层 ../）
+  subprocess_timeout_ms: 150000  # > 底层 LLM timeout 120s + 检索/embedding 余量；工具 timeoutMs = 本值 + 15s
+  top_k: 5                 # 默认引用条数
+
+tools:
+  test_command: npm test # 没领任务时 run_test 的兜底命令
+
+tasks:
+  file: tasks.yaml

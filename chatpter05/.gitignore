@@ -1,0 +1,16 @@
+# 老师下发的技能包仅本地使用，不随作业提交
+skills/
+
+# 本地运行态与依赖
+node_modules/
+dist/
+coverage/
+codebase/data/*.db*
+codebase/hitl/*.db*
+codebase/artifacts/eval-runs/
+codebase/workspaces/
+trace-*.json
+*.local.yaml
+.env
+.env.local
+.DS_Store
