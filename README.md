@@ -10,8 +10,9 @@
 | 2 | **工具治理框架 · 转账工具**：在课程治理框架上新增 transfer 工具，跑通参数校验 → 业务预检 → 权限判断 → 人工审批 → 超时处理 → 结果脱敏 → 审计追踪全链路；附幂等去重、并发一致性、租户隔离、错误码语义等加固 | week02 | ✅ | [`governance/`](governance/README.md) |
 | 3 | **Guarded Harness**：基于 smolagents 1.26.0（不改核心源码）为 ToolCallingAgent 外挂可恢复护栏——门禁（参数/重复）、沙箱（路径逃逸/命令白名单/进程组）、审批挂起与工程侧代执行、检查点跨进程恢复、审计链、程序侧完成验收；真模型跑通测试修复与代码理解两类任务 | week03 | ✅ | [`guarded_harness/`](guarded_harness/README.md) |
 | 4 | **项目长期记忆与混合检索**：pi 跨会话读写项目记忆，基于 LlamaIndex 比较向量、BM25 关键词与 RRF 混合检索，并验证更新语料后的引用 | 第四章 | ✅ | [作业四总览](chapter04/README.md) |
+| 5 | **Agent 对话轨迹图可视化系统**：遵循 `software-delivery` 流程构建的三泳道轨迹可视化工作台（Node.js 22 零第三方依赖聚合后端 + Vue 3 前端 + Codebase Agent 采集增强），支持总时长/轮次/调用明细/TTFT/吞吐量/父子关系、离线免密钥演示与同库隔离实时监控 | 第五章 | ✅ | [`chatpter05/`](chatpter05/README.md) |
 
-作业要求原文档（课程下发，存于 [`assignments/`](assignments/)）：[作业一](<assignments/AI Agent 全栈工程师训练营-作业一.md>) · [作业二](<assignments/AI Agent 全栈工程师训练营-作业二.md>) · [作业三](<assignments/AI Agent 全栈工程师训练营-作业三.md>) · [作业四](<assignments/AI Agent 全栈工程师训练营-作业四.md>)
+作业要求原文档（课程下发，存于 [`assignments/`](assignments/)）：[作业一](<assignments/AI Agent 全栈工程师训练营-作业一.md>) · [作业二](<assignments/AI Agent 全栈工程师训练营-作业二.md>) · [作业三](<assignments/AI Agent 全栈工程师训练营-作业三.md>) · [作业四](<assignments/AI Agent 全栈工程师训练营-作业四.md>) · [作业五](<assignments/AI Agent 全栈工程师训练营-作业五/AI Agent 全栈工程师训练营-作业五.md>)
 
 作业一的一键验收（需先启动网关）：
 
@@ -41,6 +42,17 @@ uv run python -m pytest -q       # 作业测试集：六个测试文件 105 项�
 真模型运行（审批/恢复跨进程操作）与运行记录见 [`guarded_harness/records/`](guarded_harness/records/)。
 
 作业四的离线测试、真实模型复跑入口和两题证据见 [作业四总览](chapter04/README.md)。
+
+作业五的快速验收（免密钥离线演示，Node.js `>= 22.19.0`）：
+
+```bash
+cd chatpter05
+npm --prefix trace-viewer/frontend ci
+npm --prefix trace-viewer/frontend run build
+npm --prefix trace-viewer/frontend run preview   # 打开 http://127.0.0.1:4173/
+```
+
+全量自动化测试（21 文件 / 136 项）与完整模式运行说明见 [`chatpter05/README.md`](chatpter05/README.md)。
 
 ## 仓库约定
 
