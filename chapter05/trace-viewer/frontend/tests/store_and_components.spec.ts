@@ -21,6 +21,7 @@ describe('traceStore & components (T10, T11, O03)', () => {
     expect(store.sessions.length).toBeGreaterThanOrEqual(1);
     expect(store.currentSession).not.toBeNull();
     expect(store.currentSession?.source).toBe('sample');
+    expect(store.currentSession?.rawTraceId).toBe('contract-demo');
 
     const keyword = store.currentSession!.events[0].name;
     store.searchQuery = keyword;

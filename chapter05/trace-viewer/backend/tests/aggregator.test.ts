@@ -347,4 +347,28 @@ describe('aggregateTraceSession (T01-T08, T15, R04)', () => {
     // 1 次模型 + 1 次实际执行的工具 = 2（策略拒绝不计入实际调用次数）
     expect(session.callCount).toBe(2);
   });
+
+  it('dynamically computes turnCount across multi-turn user inputs while ignoring system followups', () => {
+    const t0 = Date.parse('2026-10-07T09:00:00.000Z');
+    const iso = (ms: number) => new Date(t0 + ms).toISOString();
+    const traceRows: RawTraceRow[] = [
+      traceRow(1, 'run.started', iso(0), { decider: 'real', prompt: '第 1 轮问题' }),
+      traceRow(2, 'pi.message_end', iso(5), { role: 'user', text_preview: '第 1 轮问题' }),
+      traceRow(3, 'pi.request_start', iso(10), { request_seq: 1, model: 'deepseek-flash', timestamp_ms: t0 + 10 }),
+      traceRow(4, 'pi.message_end', iso(100), { request_seq: 1, role: 'assistant', text_preview: '第 1 轮回复' }),
+      // 系统自动追问不计为用户轮次
+      traceRow(5, 'run.followup_injected', iso(120), { missing: ['缺少测试'] }),
+      traceRow(6, 'pi.message_end', iso(125), { role: 'user', text_preview: '系统追问' }),
+      // 真实第 2 轮用户输入
+      traceRow(7, 'run.user_input', iso(200), { prompt: '第 2 轮追问' }),
+      traceRow(8, 'pi.request_start', iso(210), { request_seq: 2, model: 'deepseek-flash', timestamp_ms: t0 + 210 }),
+      traceRow(9, 'pi.message_end', iso(320), { request_seq: 2, role: 'assistant', text_preview: '第 2 轮回复' }),
+      traceRow(10, 'run.finished', iso(350), { stop_code: 'COMPLETED' }),
+    ];
+    const session = aggregateTraceSession({ traceId: 't-multi-turn', traceRows, auditRows: [], approvalRows: [] });
+    expect(session.turnCount).toBe(2);
+    const modelEvents = session.events.filter((e) => e.lane === 'model');
+    expect(modelEvents.map((e) => e.turnIndex)).toEqual([1, 2]);
+    expect(modelEvents.map((e) => e.stepIndex)).toEqual([1, 1]);
+  });
 });

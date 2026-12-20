@@ -159,7 +159,7 @@ export function aggregateTraceSession(opts: AggregateOptions): TraceSession {
   const relatedApprovalIds = new Set<string>();
   let seqCounter = 0;
   let stepCounter = 0;
-  const turnIndex = 1; // 外部用户输入轮次（C01：单次 CLI 运行为第 1 轮）
+  let turnIndex = 1; // 外部用户输入轮次（C01：单次 CLI 运行为第 1 轮）
   let agentTurnCount = 0;
 
   // 1. 用户输入节点
@@ -216,6 +216,8 @@ export function aggregateTraceSession(opts: AggregateOptions): TraceSession {
   const toolStartByCallId = new Map<string, RawTraceRow>();
   const toolEndByCallId = new Map<string, RawTraceRow>();
   const toolAttemptsByCallId = new Map<string, number>();
+  let seenPiUserMessages = 0;
+  let pendingFollowupCount = 0;
 
   for (const row of sortedTraces) {
     const payload = parseJsonSafe(row.payload_json);
@@ -226,7 +228,39 @@ export function aggregateTraceSession(opts: AggregateOptions): TraceSession {
       continue;
     }
 
+    if (row.event_type === 'run.user_input') {
+      turnIndex += 1;
+      const text = sanitizeString(typeof payload.prompt === 'string' ? payload.prompt : String(payload.text ?? ''));
+      const id = `${traceId}:input:${turnIndex}:${row.rowid}`;
+      events.push({
+        id,
+        seq: ++seqCounter,
+        turnIndex,
+        stepIndex: 0,
+        lane: 'input',
+        actor: 'user',
+        name: `第 ${turnIndex} 轮用户输入`,
+        status: 'completed',
+        startTimeMs: ts,
+        endTimeMs: ts,
+        durationMs: 0,
+        summary: clipOneLine(text || `第 ${turnIndex} 轮用户输入`),
+        inputPreview: text,
+        raw: sanitizeValue(payload),
+      });
+      messages.push({
+        id: `msg:${id}`,
+        role: 'user',
+        turnIndex,
+        timestampMs: ts,
+        content: text || `第 ${turnIndex} 轮用户输入`,
+        linkedEventId: id,
+      });
+      continue;
+    }
+
     if (row.event_type === 'run.followup_injected') {
+      pendingFollowupCount += 1;
       const missing = Array.isArray(payload.missing) ? payload.missing.map(String).join('；') : '';
       const id = `${traceId}:followup:${row.rowid}`;
       events.push({
@@ -296,6 +330,46 @@ export function aggregateTraceSession(opts: AggregateOptions): TraceSession {
     }
 
     if (row.event_type === 'pi.message_end') {
+      if (payload.role === 'user') {
+        if (payload.request_seq === undefined && openAnonStarts.length > 0) {
+          openAnonStarts.shift();
+        }
+        if (pendingFollowupCount > 0) {
+          pendingFollowupCount -= 1;
+        } else {
+          seenPiUserMessages += 1;
+          if (seenPiUserMessages > 1) {
+            turnIndex += 1;
+            const text = sanitizeString(typeof payload.text_preview === 'string' ? payload.text_preview : '');
+            const id = `${traceId}:input:${turnIndex}:${row.rowid}`;
+            events.push({
+              id,
+              seq: ++seqCounter,
+              turnIndex,
+              stepIndex: 0,
+              lane: 'input',
+              actor: 'user',
+              name: `第 ${turnIndex} 轮用户输入`,
+              status: 'completed',
+              startTimeMs: ts,
+              endTimeMs: ts,
+              durationMs: 0,
+              summary: clipOneLine(text || `第 ${turnIndex} 轮用户输入`),
+              inputPreview: text || undefined,
+              raw: sanitizeValue(payload),
+            });
+            messages.push({
+              id: `msg:${id}`,
+              role: 'user',
+              turnIndex,
+              timestampMs: ts,
+              content: text || `第 ${turnIndex} 轮用户输入`,
+              linkedEventId: id,
+            });
+          }
+        }
+        continue;
+      }
       if (payload.role !== 'assistant') {
         // 旧库兼容：若非 assistant 的 message_end 弹出最早匿名 start
         if (payload.request_seq === undefined && openAnonStarts.length > 0) {
@@ -613,12 +687,15 @@ export function aggregateTraceSession(opts: AggregateOptions): TraceSession {
     const approvalLinked = approvalsByCallId.get(audit.tool_call_id);
     if (approvalLinked) relatedApprovalIds.add(approvalLinked.id);
 
+    const parentEvent = parentId ? events.find((e) => e.id === parentId) : undefined;
+    const toolTurnIndex = parentEvent?.turnIndex ?? turnIndex;
+
     events.push({
       id: eventId,
       seq: ++seqCounter,
       parentId,
       inferredParent: !exactParent && Boolean(inferredParentId) ? true : undefined,
-      turnIndex,
+      turnIndex: toolTurnIndex,
       stepIndex: ++stepCounter,
       lane: 'tool',
       actor: 'tool',
@@ -729,6 +806,8 @@ export function aggregateTraceSession(opts: AggregateOptions): TraceSession {
   const status: TraceStatus =
     rawStatus === 'completed' && lastModelEvent?.status === 'error' ? 'error' : rawStatus;
 
+  const turnCount = events.reduce((max, evt) => Math.max(max, evt.turnIndex), 1);
+
   return {
     id: `live:${traceId}`,
     rawTraceId: traceId,
@@ -743,7 +822,7 @@ export function aggregateTraceSession(opts: AggregateOptions): TraceSession {
     endedAtMs,
     snapshotAtMs,
     totalDurationMs,
-    turnCount: 1,
+    turnCount,
     agentTurnCount: agentTurnCount > 0 ? agentTurnCount : undefined,
     callCount,
     totalTokens,

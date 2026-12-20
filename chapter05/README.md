@@ -62,6 +62,20 @@ npm --prefix trace-viewer/frontend run preview
 ### 4. 多轮连续对话轨迹（`轮次 2` · `调用 8` · 自适应时间轴刻度）
 ![多轮对话轨迹](docs/screenshots/04-multi-turn-trace.png)
 
+### 5. 与课程参考图视觉对齐说明
+
+对照课程作业五参考图（DeepSeek Harness 轨迹视图，`assignments/AI Agent 全栈工程师训练营-作业五/图片和附件/image.png`）：
+
+| 参考图视觉元素 | 本项目实现位置 | 对齐情况 |
+| :--- | :--- | :---: |
+| 左侧工作区与历史会话导航 | `SessionSidebar.vue`（含离线示例、实时账本、导入与新会话入口） | ✅ 一致 |
+| 顶部「对话 / 轨迹」双页签 | `TraceTopBar.vue`（支持一键切换与对话节点跳转回轨迹） | ✅ 一致 |
+| 汇总芯片（时长、轮次、调用统计） | `TraceTopBar.vue`（精确到毫秒总时长、用户轮次、有效调用数、总 Token） | ✅ 一致 |
+| 输入 / 模型 / 工具三泳道时间轴 | `SwimlaneTimeline.vue`（真实比例、2px 极短事件标线、重叠分层、自适应刻度与缩放） | ✅ 一致 |
+| 调用流列表（工具参数 → 返回摘要、「仅工具调用」） | `EventStreamList.vue`（按时间排序、状态徽章、关键词安全高亮、防文字重叠） | ✅ 一致 |
+| 右侧调用详情抽屉（概述 / 预览 / 原始内容 + 思考过程折叠） | `DetailInspector.vue`（标注第 N 轮 · 第 M 步、来源请求 #N、父节点关系） | ✅ 一致 |
+| 请求计时面板（开始/结束时间、总时长、TTFT、生成耗时、吞吐量） | `TimingPanel.vue`（额外补齐结束时间与首 Token 输出类型标注） | ✅ 一致 |
+
 ---
 
 ## 四、示例数据与来源说明（`trace-viewer/sample-traces/`）
@@ -159,9 +173,9 @@ npm --prefix trace-viewer/frontend run lint && npm --prefix trace-viewer/fronten
 | 模块 | 测试文件 | 通过用例 | 行覆盖率 | 分支覆盖率 |
 | :--- | :---: | :---: | :---: | :---: |
 | `codebase` | 14 | 98 / 98 | — | — |
-| `trace-viewer/backend` | 3 | 22 / 22 | **86.33%** | **75.45%** |
+| `trace-viewer/backend` | 3 | 23 / 23 | **86.35%** | **75.47%** |
 | `trace-viewer/frontend` | 4 | 17 / 17 | **82.17%** | **66.31%** |
-| **合计（含 T01–T37）** | **21** | **137 / 137** | **≥ 80%** | **通过** |
+| **合计（含 T01–T37）** | **21** | **138 / 138** | **≥ 80%** | **通过** |
 
 ---
 

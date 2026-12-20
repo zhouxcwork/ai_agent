@@ -21,7 +21,7 @@
 | :--- | :--- | :--- | :---: |
 | 设计符合性审查 | 100% | 100%（`docs/check/04-review.md`） | ✅ |
 | 代码规范与静态检查 | 0 Blocker / 0 Critical | `tsc`、`vue-tsc`、`eslint` 均 0 error / 0 warning（`docs/check/05-quality.md`） | ✅ |
-| 自动化测试（含 T01–T37） | 100% 通过 | **21 文件 / 137 用例全绿**（`docs/check/06-test.md`） | ✅ |
-| 行覆盖率 | ≥ 80% | 后端 **86.33%**（分支 75.45%）、前端 **82.17%**（分支 66.31%） | ✅ |
+| 自动化测试（含 T01–T37） | 100% 通过 | **21 文件 / 138 用例全绿**（`docs/check/06-test.md`） | ✅ |
+| 行覆盖率 | ≥ 80% | 后端 **86.35%**（分支 75.47%）、前端 **82.17%**（分支 66.31%） | ✅ |
 | 样本可复现性与隔离 | 原始样本零污染 + 同库可重复运行 + 审批隔离 | `codebase/samples/2_bug_fix/demo-app` 保持原始缺陷基线；监控运行带 `--fresh-run` 并在 `codebase/workspaces/<traceId>/` 隔离执行，工具调用 ID 附加 `traceId` 实现同库多会话执行与待审批单完全隔离 | ✅ |
 | 安全与脱敏合规 | 已验证测试集零泄露 | 流式脱敏覆盖 API Key / Bearer / 带空格及引号环境变量 / 含转义引号 JSON 密码与多平台路径并保持中文实时输出；离线导入/导出统一脱敏；自由问答强制 `--roles viewer` 只读；子进程受控模式禁止向上加载 `.env`；非白名单 Origin 返回 403；零 `v-html`；`.env`、`skills/`、`trace-*.json` 已 gitignore | ✅ |
