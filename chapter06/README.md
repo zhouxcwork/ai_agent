@@ -121,7 +121,7 @@ flowchart TD
 
 | 服务 | 镜像 / 关键依赖 | 容器端口 | 宿主机默认地址 | 端口环境变量 |
 |---|---|---:|---|---|
-| `gateway` | `ghcr.io/berriai/litellm:main-stable`（`callbacks: ["prometheus"]`） | 4000 | `http://127.0.0.1:4000` | `GATEWAY_PORT` |
+| `gateway` | `ghcr.io/berriai/litellm:main-stable@sha256:77a58296...`（`litellm 1.115.1`，`callbacks: ["prometheus"]`） | 4000 | `http://127.0.0.1:4000` | `GATEWAY_PORT` |
 | `agent` | 自建镜像（`node:22.19-slim` + `@earendil-works/pi-* 1.5.0` + `prom-client 15.1.3`） | 8080 | `http://127.0.0.1:8080` | `AGENT_PORT` |
 | `prometheus` | `prom/prometheus:v3.1.0`（数据卷 `prometheus_data`） | 9090 | `http://127.0.0.1:9090` | `PROMETHEUS_PORT` |
 | `grafana` | `grafana/grafana:11.4.0`（数据卷 `grafana_data`） | 8765 | `http://127.0.0.1:8765` | `GRAFANA_PORT` |

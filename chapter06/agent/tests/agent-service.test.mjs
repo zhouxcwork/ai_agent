@@ -380,9 +380,15 @@ test("RunStore evicts least-recently-used terminal record after cache hit refres
   });
 });
 
-test("verify.sh fails at step 5 when all HTTP checks pass but docker commands fail", async () => {
+test("verify.sh ignores stale samples, enforces the deadline and fails on Docker errors", async () => {
   await withTempDir(async (dir) => {
     let syncPosted = false;
+    let targetPolls = 0;
+    let gatewayPolls = 0;
+    let expireAfterGateway = false;
+    let lateQueries = 0;
+    const clock = join(dir, "clock");
+    writeFileSync(clock, "100");
     const mockHttp = createServer(async (req, res) => {
       const url = new URL(req.url ?? "/", "http://127.0.0.1");
       if (url.pathname === "/health/liveliness") {
@@ -402,16 +408,21 @@ test("verify.sh fails at step 5 when all HTTP checks pass but docker commands fa
         return;
       }
       if (url.pathname === "/api/v1/targets") {
-        res.writeHead(200, { "Content-Type": "application/json" }).end(
-          JSON.stringify({
-            data: {
-              activeTargets: [
+        targetPolls += 1;
+        // Poll 1: gateway missing + agent unknown (must not raise KeyError); Poll 2: all up
+        const activeTargets =
+          targetPolls === 1
+            ? [
+                { labels: { job: "agent" }, health: "unknown" },
+                { labels: { job: "prometheus" }, health: "up" },
+              ]
+            : [
                 { labels: { job: "gateway" }, health: "up" },
                 { labels: { job: "agent" }, health: "up" },
                 { labels: { job: "prometheus" }, health: "up" },
-              ],
-            },
-          }),
+              ];
+        res.writeHead(200, { "Content-Type": "application/json" }).end(
+          JSON.stringify({ data: { activeTargets } }),
         );
         return;
       }
@@ -434,16 +445,19 @@ test("verify.sh fails at step 5 when all HTTP checks pass but docker commands fa
         return;
       }
       if (url.pathname === "/api/v1/query") {
+        if (readFileSync(clock, "utf-8") === "161") lateQueries += 1;
         const q = url.searchParams.get("query") ?? "";
-        const val = q.includes("litellm_proxy_total_requests")
-          ? syncPosted
-            ? "2"
-            : "1"
-          : q.includes("agent_runs_total")
-            ? syncPosted
-              ? "1"
-              : null
-            : "100";
+        let val = "100";
+        if (q.includes("litellm_proxy_total_requests")) {
+          // The old value 3 remains visible for the first poll after POST.
+          const fresh = syncPosted && ++gatewayPolls >= 2;
+          const filtersStale = q.includes("timestamp(litellm_proxy_total_requests") &&
+            q.includes(">= scalar(max(process_start_time_seconds");
+          val = fresh ? "1" : filtersStale ? null : "3";
+          if (syncPosted && expireAfterGateway) writeFileSync(clock, "161");
+        } else if (q.includes("agent_runs_total")) {
+          val = syncPosted ? "1" : null;
+        }
         const result = val === null ? [] : [{ value: [1700000000, val] }];
         res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ data: { result } }));
         return;
@@ -504,13 +518,16 @@ test("verify.sh fails at step 5 when all HTTP checks pass but docker commands fa
       writeFileSync(fakeDocker, `#!/bin/sh\necho "$@" >> "${dockerMarker}"\nexit 125\n`, "utf-8");
       chmodSync(fakeDocker, 0o755);
 
-      const { exitCode, combined } = await new Promise((resolveDone) => {
+      writeFileSync(join(fakeBin, "date"), `#!/bin/sh\ncat "${clock}"\n`, { mode: 0o755 });
+      writeFileSync(join(fakeBin, "sleep"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+      const verify = () => new Promise((resolveDone) => {
         execFile(
           "bash",
           [dstScript],
           {
             env: { ...process.env, PATH: `${fakeBin}:${process.env.PATH}` },
             encoding: "utf-8",
+            timeout: 15000,
           },
           (err, stdout, stderr) => {
             resolveDone({
@@ -521,12 +538,26 @@ test("verify.sh fails at step 5 when all HTTP checks pass but docker commands fa
         );
       });
 
+      const { exitCode, combined } = await verify();
       assert.notEqual(exitCode, 0);
+      assert.ok(targetPolls >= 2, "expected verify.sh to poll targets until all become up");
+      assert.doesNotMatch(combined, /KeyError/);
+      assert.match(combined, /poll #2 verified/);
+      assert.match(combined, /gateway_req=无样本->1/);
       assert.doesNotMatch(combined, /ALL CHECKS PASSED/);
       assert.match(combined, /=== 5\. Security & isolation checks ===/);
       assert.match(combined, /ERROR: failed to inspect agent user/);
       assert.equal(existsSync(dockerMarker), true);
       assert.match(readFileSync(dockerMarker, "utf-8"), /compose exec -T agent id/);
+
+      // The gateway query consumes the remaining time. Do not accept a late result.
+      syncPosted = false;
+      expireAfterGateway = true;
+      const expired = await verify();
+      assert.notEqual(expired.exitCode, 0);
+      assert.equal(lateQueries, 0, "no new queries after the deadline");
+      assert.match(expired.combined, /within 60s/);
+      assert.doesNotMatch(expired.combined, /poll #.*verified|=== 4\./);
     } finally {
       await srv.close();
     }

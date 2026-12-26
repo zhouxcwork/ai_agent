@@ -6,7 +6,8 @@ x-logging: &default-logging
 
 services:
   gateway:
-    image: ghcr.io/berriai/litellm:main-stable
+    # litellm 1.115.1 (pinned by digest for reproducibility)
+    image: ghcr.io/berriai/litellm:main-stable@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110
     command: ["--config", "/app/config.yaml", "--port", "4000", "--host", "0.0.0.0"]
     ports:
       - "127.0.0.1:${GATEWAY_PORT:-4000}:4000"
@@ -39,6 +40,7 @@ services:
       GATEWAY_API_KEY: ${LITELLM_MASTER_KEY:?LITELLM_MASTER_KEY is required}
       AGENT_MODEL: ${AGENT_MODEL:-deepseek-flash}
       AGENT_RUN_TIMEOUT_MS: ${AGENT_RUN_TIMEOUT_MS:-90000}
+      AGENT_SHUTDOWN_GRACE_MS: ${AGENT_SHUTDOWN_GRACE_MS:-5000}
       AGENT_DATA_DIR: /app/data
       AGENT_MAX_MEMORY_RUNS: ${AGENT_MAX_MEMORY_RUNS:-1000}
       ALLOWED_METRIC_TENANTS: ${ALLOWED_METRIC_TENANTS:-demo,default,staging,prod}

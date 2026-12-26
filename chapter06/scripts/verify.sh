@@ -19,8 +19,15 @@ fail() {
 }
 
 query_prom() {
+  local query="$1"
+  local max_time=15
+  if [ -n "${2:-}" ]; then
+    local remaining=$(( $2 - $(date +%s) ))
+    [ "${remaining}" -gt 0 ] || fail "Prometheus counters did not increase within 60s"
+    max_time=$(( remaining < 15 ? remaining : 15 ))
+  fi
   local raw
-  raw=$(curl -fsSG --connect-timeout 5 --max-time 15 --data-urlencode "query=$1" "http://127.0.0.1:${PROMETHEUS_PORT}/api/v1/query")
+  raw=$(curl -fsSG --connect-timeout 5 --max-time "${max_time}" --data-urlencode "query=${query}" "http://127.0.0.1:${PROMETHEUS_PORT}/api/v1/query")
   printf '%s' "${raw}" | python3 -c 'import json,sys; r=json.load(sys.stdin)["data"]["result"]; print(r[0]["value"][1] if r else "无样本")'
 }
 
@@ -31,6 +38,10 @@ to_int() {
     echo "${1%.*}"
   fi
 }
+
+# Filter each series before summing, using one Prometheus evaluation for value and timestamp.
+GW_METRIC='litellm_proxy_total_requests_metric_total{job="gateway"}'
+GW_QUERY="sum(${GW_METRIC} and (timestamp(${GW_METRIC}) >= scalar(max(process_start_time_seconds{job=\"gateway\"}))))"
 
 echo "=== 1. Health endpoints ==="
 curl -fsS --connect-timeout 5 --max-time 15 "http://127.0.0.1:${GATEWAY_PORT}/health/liveliness" >/dev/null || fail "gateway health check failed"
@@ -45,20 +56,41 @@ printf '%s' "${GRAFANA_HEALTH}" | python3 -c 'import json,sys; assert json.load(
 echo "  grafana: OK"
 
 echo "=== 2. Prometheus targets & alert rules ==="
-TARGETS_JSON=$(curl -fsS --connect-timeout 5 --max-time 15 "http://127.0.0.1:${PROMETHEUS_PORT}/api/v1/targets") || fail "failed to query prometheus targets"
-printf '%s' "${TARGETS_JSON}" | python3 -c '
+TARGETS_READY=0
+TARGETS_DEADLINE=$(( $(date +%s) + 30 ))
+LAST_TARGETS_REPORT=""
+while :; do
+  NOW=$(date +%s)
+  REMAIN=$(( TARGETS_DEADLINE - NOW ))
+  [ "${REMAIN}" -le 0 ] && break
+  REQ_TIMEOUT=$(( REMAIN < 15 ? REMAIN : 15 ))
+  TARGETS_JSON=$(curl -fsS --connect-timeout 5 --max-time "${REQ_TIMEOUT}" "http://127.0.0.1:${PROMETHEUS_PORT}/api/v1/targets") || fail "failed to query prometheus targets"
+  if LAST_TARGETS_REPORT=$(printf '%s' "${TARGETS_JSON}" | python3 -c '
 import json, sys
 targets = json.load(sys.stdin)["data"]["activeTargets"]
-expected = {"gateway", "agent", "prometheus"}
-actual = {t["labels"]["job"] for t in targets}
-assert expected <= actual, f"missing targets: {sorted(expected - actual)}"
-for t in targets:
-    job = t["labels"]["job"]
-    health = t["health"]
+expected = ("agent", "gateway", "prometheus")
+health_by_job = {t["labels"]["job"]: t["health"] for t in targets}
+for job in expected:
+    health = health_by_job.get(job, "missing")
     print(f"  target {job}: {health}")
-    if job in expected:
-        assert health == "up", f"target {job} is {health}"
-'
+if any(health_by_job.get(job) != "up" for job in expected):
+    sys.exit(1)
+'); then
+    [ "$(date +%s)" -lt "${TARGETS_DEADLINE}" ] || break
+    printf '%s\n' "${LAST_TARGETS_REPORT}"
+    TARGETS_READY=1
+    break
+  fi
+  NOW=$(date +%s)
+  REMAIN=$(( TARGETS_DEADLINE - NOW ))
+  [ "${REMAIN}" -le 0 ] && break
+  SLEEP_SEC=$(( REMAIN < 2 ? REMAIN : 2 ))
+  sleep "${SLEEP_SEC}"
+done
+if [ "${TARGETS_READY}" -ne 1 ]; then
+  printf '%s\n' "${LAST_TARGETS_REPORT}" >&2
+  fail "Prometheus targets (gateway/agent/prometheus) did not all become up within 30s"
+fi
 
 RULES_JSON=$(curl -fsS --connect-timeout 5 --max-time 15 "http://127.0.0.1:${PROMETHEUS_PORT}/api/v1/rules") || fail "failed to query prometheus rules"
 printf '%s' "${RULES_JSON}" | python3 -c '
@@ -72,7 +104,7 @@ assert not missing, f"missing expected alert rules: {sorted(missing)}"
 '
 
 echo "=== 3. Sync run + 60s Prometheus polling ==="
-BASE_GW=$(query_prom 'sum(litellm_proxy_total_requests_metric_total)')
+BASE_GW=$(query_prom "${GW_QUERY}")
 BASE_AG=$(query_prom 'sum(agent_runs_total)')
 BASE_TOK=$(query_prom 'sum(litellm_total_tokens_metric_total)')
 echo "  baseline: gateway_req=${BASE_GW}, agent_runs=${BASE_AG}, tokens=${BASE_TOK}"
@@ -89,19 +121,30 @@ POLL_COUNT=0
 DEADLINE=$(( $(date +%s) + 60 ))
 BASE_GW_INT=$(to_int "${BASE_GW}")
 BASE_AG_INT=$(to_int "${BASE_AG}")
-while [ "$(date +%s)" -lt "${DEADLINE}" ]; do
+while :; do
   POLL_COUNT=$((POLL_COUNT + 1))
-  CUR_GW=$(query_prom 'sum(litellm_proxy_total_requests_metric_total)')
-  CUR_AG=$(query_prom 'sum(agent_runs_total)')
-  if [ "$(to_int "${CUR_GW}")" -gt "${BASE_GW_INT}" ] && [ "$(to_int "${CUR_AG}")" -gt "${BASE_AG_INT}" ]; then
-    CUR_TOK=$(query_prom 'sum(litellm_total_tokens_metric_total)')
-    CUR_AVG=$(query_prom 'sum(agent_run_duration_ms_sum) / sum(agent_run_duration_ms_count)')
-    CUR_P95=$(query_prom 'histogram_quantile(0.95, sum by (le) (agent_run_duration_ms_bucket))')
+  CUR_GW=$(query_prom "${GW_QUERY}" "${DEADLINE}")
+  CUR_AG=$(query_prom 'sum(agent_runs_total)' "${DEADLINE}")
+  [ "$(date +%s)" -lt "${DEADLINE}" ] || break
+  CUR_GW_INT=$(to_int "${CUR_GW}")
+  CUR_AG_INT=$(to_int "${CUR_AG}")
+  if [ "${CUR_GW_INT}" -lt "${BASE_GW_INT}" ] || [ "${CUR_AG_INT}" -lt "${BASE_AG_INT}" ]; then
+    fail "Prometheus counter reset during verification (gateway=${BASE_GW}->${CUR_GW}, agent=${BASE_AG}->${CUR_AG}); please re-run ./scripts/verify.sh"
+  fi
+  if [ "${CUR_GW_INT}" -gt "${BASE_GW_INT}" ] && [ "${CUR_AG_INT}" -gt "${BASE_AG_INT}" ]; then
+    CUR_TOK=$(query_prom 'sum(litellm_total_tokens_metric_total)' "${DEADLINE}")
+    CUR_AVG=$(query_prom 'sum(agent_run_duration_ms_sum) / sum(agent_run_duration_ms_count)' "${DEADLINE}")
+    CUR_P95=$(query_prom 'histogram_quantile(0.95, sum by (le) (agent_run_duration_ms_bucket))' "${DEADLINE}")
+    [ "$(date +%s)" -lt "${DEADLINE}" ] || break
     echo "  poll #${POLL_COUNT} verified: gateway_req=${BASE_GW}->${CUR_GW}, agent_runs=${BASE_AG}->${CUR_AG}, tokens=${BASE_TOK}->${CUR_TOK}, avg_ms=${CUR_AVG}, p95_ms=${CUR_P95}"
     VERIFIED=1
     break
   fi
-  sleep 3
+  NOW=$(date +%s)
+  REMAIN=$(( DEADLINE - NOW ))
+  [ "${REMAIN}" -le 0 ] && break
+  SLEEP_SEC=$(( REMAIN < 3 ? REMAIN : 3 ))
+  sleep "${SLEEP_SEC}"
 done
 [ "${VERIFIED}" -eq 1 ] || fail "Prometheus counters did not increase within 60s"
 
